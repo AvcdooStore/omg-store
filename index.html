@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="obsidian-gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OMG STORE — Top Up Robux Aman &amp; Cepat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & 6 SWITCHABLE THEMES (DEFAULT: OBSIDIAN GOLD)
+       ===================================================================== */
+    :root, [data-theme="obsidian-gold"] {
+      --bg: #0A0B0E;
+      --bg-card: #13151B;
+      --bg-soft: #1B1E27;
+      --bg-elev: #222633;
+      --border: rgba(212, 175, 55, 0.20);
+      --border-strong: rgba(212, 175, 55, 0.45);
+      --text: #F5F5F7;
+      --muted: #9CA3AF;
+      --dim: #6B7280;
+      --accent: #D4AF37;
+      --accent-2: #F0D06B;
+      --accent-ink: #110E05;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --ok: #22C55E;
+      --ok-soft: rgba(34, 197, 94, 0.14);
+      --warn: #F59E0B;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --err: #F43F5E;
+      --err-soft: rgba(244, 63, 94, 0.14);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --r: 16px;
+      --r-sm: 11px;
+      --pill: 999px;
+    }
+    [data-theme="midnight-cobalt"] {
+      --bg: #070B14; --bg-card: #0E1525; --bg-soft: #162038; --bg-elev: #1F2C4A;
+      --border: rgba(96, 165, 250, 0.22); --border-strong: rgba(96, 165, 250, 0.5);
+      --accent: #3B82F6; --accent-2: #60A5FA; --accent-ink: #FFFFFF; --accent-soft: rgba(59, 130, 246, 0.16);
+      --text: #F1F5FF; --muted: #94A3B8; --dim: #64748B;
+    }
+    [data-theme="emerald-slate"] {
+      --bg: #07100D; --bg-card: #0E1B16; --bg-soft: #152720; --bg-elev: #1D352C;
+      --border: rgba(52, 211, 153, 0.22); --border-strong: rgba(52, 211, 153, 0.48);
+      --accent: #10B981; --accent-2: #34D399; --accent-ink: #041B12; --accent-soft: rgba(16, 185, 129, 0.16);
+      --text: #ECFDF5; --muted: #93B5A6; --dim: #648276;
+    }
+    [data-theme="berry-plum"] {
+      --bg: #160910; --bg-card: #220F19; --bg-soft: #2E1522; --bg-elev: #3C1C2D;
+      --border: rgba(244, 114, 182, 0.22); --border-strong: rgba(244, 114, 182, 0.48);
+      --accent: #F472B6; --accent-2: #F9A8D4; --accent-ink: #270717; --accent-soft: rgba(244, 114, 182, 0.16);
+      --text: #FFF1F7; --muted: #D4A5BC; --dim: #9C6E85;
+    }
+    [data-theme="alabaster-light"] {
+      --bg: #F5F3EE; --bg-card: #FFFFFF; --bg-soft: #ECE8DF; --bg-elev: #E2DDD2;
+      --border: rgba(24, 24, 27, 0.12); --border-strong: rgba(166, 124, 22, 0.45);
+      --accent: #A67C16; --accent-2: #C89620; --accent-ink: #FFFFFF; --accent-soft: rgba(166, 124, 22, 0.12);
+      --text: #141418; --muted: #57534E; --dim: #78716C;
+      --ok: #15803D; --ok-soft: rgba(21, 128, 61, 0.12);
+      --err: #BE123C; --err-soft: rgba(190, 18, 60, 0.11);
+      --warn: #B45309; --warn-soft: rgba(180, 83, 9, 0.12);
+      --shadow: 0 12px 32px rgba(20, 16, 8, 0.08);
+    }
+    [data-theme="sakura-milk"] {
+      --bg: #FFF5F7; --bg-card: #FFFFFF; --bg-soft: #FDE7ED; --bg-elev: #FAD2DE;
+      --border: rgba(219, 39, 119, 0.16); --border-strong: rgba(219, 39, 119, 0.42);
+      --accent: #DB2777; --accent-2: #EC4899; --accent-ink: #FFFFFF; --accent-soft: rgba(219, 39, 119, 0.11);
+      --text: #2A101C; --muted: #7B4A60; --dim: #A67289;
+      --ok: #15803D; --ok-soft: rgba(21, 128, 61, 0.11);
+      --err: #BE123C; --err-soft: rgba(190, 18, 60, 0.11);
+      --shadow: 0 12px 32px rgba(157, 23, 77, 0.09);
+    }
+
+    /* =====================================================================
+       2. RESET, TYPOGRAPHY & MOBILE-SAFE FLAT LAYERING
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+      min-height: 100vh; overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .display { font-family: var(--font-display); margin: 0; letter-spacing: -0.02em; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    p { margin: 0; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { border: 0; background: none; padding: 0; cursor: pointer; }
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    svg { display: block; flex-shrink: 0; }
+    .hidden { display: none !important; }
+
+    #app { min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 84px; }
+    .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 14px; }
+    @media (min-width: 768px) { .wrap { padding: 0 24px; } #app { padding-bottom: 44px; } }
+
+    /* Opaque Header & Bottom Nav (NO backdrop-filter leakage) */
+    .status-strip {
+      background: var(--accent-soft); border-bottom: 1px solid var(--border);
+      padding: 6px 12px; font-size: 11.5px; font-weight: 600; color: var(--accent);
+      text-align: center;
+    }
+    .header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-card); border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .header-in { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .h-left, .h-right { display: flex; align-items: center; gap: 6px; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--text); }
+    .brand-logo { width: 32px; height: 32px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; overflow: hidden; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .desk-nav { display: none; align-items: center; gap: 4px; }
+    @media (min-width: 920px) { .desk-nav { display: flex; } }
+    .nav-btn { padding: 8px 11px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--muted); transition: .15s; }
+    .nav-btn:hover, .nav-btn.active { background: var(--bg-soft); color: var(--text); }
+    .nav-btn.active { color: var(--accent); }
+
+    .bnav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 42;
+      background: var(--bg-card); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 768px) { .bnav { display: none; } }
+    .bnav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 10px; font-weight: 700; color: var(--muted); }
+    .bnav-btn.active { color: var(--accent); }
+
+    .co-sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 46;
+      background: var(--bg-card); border-top: 1px solid var(--border-strong);
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 28px rgba(0,0,0,0.4);
+    }
+
+    /* Flat Overlays Directly Under <body> */
+    .drawer-wrap { position: fixed; inset: 0; z-index: 70; display: flex; }
+    .drawer-bg { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.78); }
+    .drawer-box {
+      position: relative; z-index: 1; width: min(310px, 86vw); height: 100%;
+      background: var(--bg-card); border-right: 1px solid var(--border-strong);
+      display: flex; flex-direction: column; overflow-y: auto;
+      padding-top: env(safe-area-inset-top);
+      animation: slideL .18s ease-out;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 85; background: rgba(0, 0, 0, 0.84);
+      display: flex; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
+    }
+    .modal-box {
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: 20px; padding: 20px; box-shadow: var(--shadow);
+      animation: popIn .18s ease-out;
+    }
+    .modal-box.wide { max-width: 820px; }
+    .toast-stack {
+      position: fixed; top: 72px; right: 14px; left: 14px; z-index: 100;
+      display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto; background: var(--bg-soft); color: var(--text);
+      border: 1px solid var(--border-strong); border-radius: 12px; padding: 10px 14px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 8px; max-width: 360px; animation: slideD .18s ease-out;
+    }
+    .toast.ok { border-color: var(--ok); }
+    .toast.err { border-color: var(--err); }
+    .toast.warn { border-color: var(--warn); }
+
+    .fab-cs {
+      position: fixed; right: 14px; bottom: 82px; z-index: 38;
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 40px; padding: 0 14px; border-radius: var(--pill);
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      color: var(--text); font-size: 12px; font-weight: 700; box-shadow: var(--shadow);
+    }
+    @media (min-width: 768px) { .fab-cs { bottom: 20px; right: 20px; } }
+    .fab-cs:hover { border-color: var(--accent); color: var(--accent); }
+
+    @keyframes slideL { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+    @keyframes popIn { from { opacity: 0; transform: scale(.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes slideD { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+    @keyframes bannerFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    /* =====================================================================
+       3. PRIMITIVES (CARDS, BUTTONS, INPUTS, GRIDS, TABS)
+       ===================================================================== */
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r); padding: 16px; }
+    .card-soft { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 13px; }
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .grid { display: grid; gap: 12px; }
+    .g2 { grid-template-columns: 1fr; }
+    .g3 { grid-template-columns: 1fr; }
+    .g4 { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 640px) { .g2 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } }
+    .muted { color: var(--muted); }
+    .dim { color: var(--dim); }
+    .t-accent { color: var(--accent); }
+    .t-ok { color: var(--ok); }
+    .t-err { color: var(--err); }
+    .t-warn { color: var(--warn); }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; animation: pulseDot 1.5s infinite; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: var(--pill);
+      font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-soft); color: var(--muted);
+    }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--border-strong); }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(34,197,94,.35); }
+    .pill-err { background: var(--err-soft); color: var(--err); border-color: rgba(244,63,94,.35); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); border-color: rgba(245,158,11,.35); }
+    .pill-info { background: var(--info-soft); color: var(--info); border-color: rgba(56,189,248,.35); }
+
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 11px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--bg-soft); border: 1px solid var(--border); color: var(--text);
+      position: relative; transition: .15s;
+    }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .badge-cnt {
+      position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px;
+      border-radius: 99px; background: var(--accent); color: var(--accent-ink);
+      font-size: 10px; font-weight: 800; display: grid; place-items: center;
+    }
+    .demo-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 34px; padding: 0 11px; border-radius: var(--pill);
+      background: var(--accent-soft); border: 1px solid var(--border-strong);
+      color: var(--accent); font-size: 12px; font-weight: 700;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 42px; padding: 0 18px; border-radius: var(--pill);
+      font-size: 13px; font-weight: 700; border: 1px solid transparent;
+      transition: transform .1s, background .15s, border-color .15s; white-space: nowrap;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-2); }
+    .btn-secondary { background: var(--bg-soft); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+    .btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+    .btn-danger { background: var(--err-soft); color: var(--err); border-color: rgba(244,63,94,.35); }
+    .btn-ok { background: var(--ok-soft); color: var(--ok); border-color: rgba(34,197,94,.35); }
+    .btn-sm { min-height: 34px; padding: 0 12px; font-size: 12px; }
+    .btn-xs { min-height: 28px; padding: 0 10px; font-size: 11px; }
+    .btn-block { width: 100%; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .label { font-size: 12px; font-weight: 700; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .input, .select, .textarea {
+      width: 100%; background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: var(--r-sm); padding: 10px 12px; font-size: 14px; color: var(--text);
+      outline: none; transition: border-color .15s;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea { resize: vertical; min-height: 76px; }
+    .file-drop {
+      border: 1.5px dashed var(--border-strong); border-radius: var(--r-sm);
+      padding: 14px; background: var(--bg-soft); text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; transition: .15s;
+    }
+    .file-drop:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .tab-btn {
+      padding: 8px 13px; border-radius: var(--pill); font-size: 12px; font-weight: 700;
+      color: var(--muted); background: var(--bg-soft); border: 1px solid var(--border); white-space: nowrap;
+    }
+    .tab-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    /* =====================================================================
+       4. HERO BANNER, INLINE @USERNAME AVATAR, CHECKOUT & WALKTHROUGHS
+       ===================================================================== */
+    .hero-box {
+      position: relative; border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--border-strong); min-height: 250px;
+      background: linear-gradient(135deg, #211C10 0%, #12141B 55%, #1E1910 100%);
+      display: flex; align-items: flex-end;
+    }
+    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,11,14,0.92) 0%, rgba(10,11,14,0.48) 55%, rgba(10,11,14,0.22) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 22px; width: 100%; display: flex; flex-direction: column; gap: 10px; color: #F5F5F7; }
+    .hero-title { font-size: clamp(24px, 5.5vw, 38px); font-weight: 800; line-height: 1.1; max-width: 660px; }
+
+    /* INLINE CIRCULAR AVATAR INSIDE @USERNAME INPUT */
+    .u-input-wrap {
+      position: relative; display: flex; align-items: center;
+      background: var(--bg-soft); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 6px 12px 6px 6px; gap: 10px;
+      transition: border-color .15s;
+    }
+    .u-input-wrap:focus-within { border-color: var(--accent); }
+    .u-avatar-circle {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: var(--bg-elev); border: 1.5px solid var(--border-strong);
+      display: grid; place-items: center; overflow: hidden; position: relative;
+    }
+    .u-avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .u-shimmer {
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, var(--bg-soft) 25%, var(--bg-elev) 50%, var(--bg-soft) 75%);
+      background-size: 200% 100%; animation: shimmer 1.1s infinite;
+    }
+    .u-input-wrap input {
+      flex: 1; min-width: 0; border: 0; background: transparent;
+      font-size: 15px; font-weight: 600; color: var(--text); outline: none; padding: 8px 0;
+    }
+    .u-check-dot {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--ok); color: #052010;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+
+    /* Checkout Progress & Nominal Grid */
+    .co-prog { height: 5px; background: var(--bg-elev); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .co-prog > div { height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s ease; }
+    .nom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (min-width: 640px) { .nom-grid { grid-template-columns: repeat(4, 1fr); } }
+    .nom-tile {
+      background: var(--bg-soft); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 12px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: .15s;
+    }
+    .nom-tile:hover { border-color: var(--accent); }
+    .nom-tile.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .nom-tile.active .nt-p { color: var(--accent-ink); opacity: .88; }
+    .nt-v { font-family: var(--font-mono); font-size: 15px; font-weight: 700; }
+    .nt-p { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; background: var(--bg-elev); outline: none; }
+    .range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg-card); cursor: pointer; }
+    .stepper { display: inline-flex; align-items: center; background: var(--bg-soft); border: 1px solid var(--border-strong); border-radius: var(--pill); overflow: hidden; }
+    .stepper button { width: 34px; height: 34px; font-weight: 800; display: grid; place-items: center; }
+    .stepper input { width: 62px; text-align: center; border: 0; background: transparent; font-family: var(--font-mono); font-weight: 700; font-size: 14px; outline: none; }
+
+    /* Payment Method Selectable Card */
+    .pm-card {
+      background: var(--bg-soft); border: 1.5px solid var(--border); border-radius: 13px;
+      padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-align: left; width: 100%; transition: .15s;
+    }
+    .pm-card:hover { border-color: var(--accent); }
+    .pm-card.active { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Animated Gamepass Walkthrough */
+    .wt-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .wt-scr { position: relative; background: #141720; color: #E5E7EB; padding: 12px; font-size: 11px; min-height: 148px; overflow: hidden; }
+    .wt-top { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #94A3B8; border-bottom: 1px solid #262C3D; padding-bottom: 6px; margin-bottom: 9px; }
+    .wt-grid { display: grid; grid-template-columns: 78px 1fr; gap: 9px; }
+    .wt-side div { padding: 3px 6px; border-radius: 5px; font-size: 10px; color: #8B97AD; margin-bottom: 2px; }
+    .wt-side div.on { background: #262E44; color: #FFF; font-weight: 700; }
+    .wt-box { background: #1C2130; border: 1px solid #2E364D; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .wt-btn { display: inline-flex; align-items: center; background: #2563EB; color: #FFF; padding: 3px 8px; border-radius: 5px; font-size: 10px; font-weight: 700; }
+    .wt-inp { background: #0F121A; border: 1px solid #3B445E; border-radius: 5px; padding: 4px 7px; font-family: var(--font-mono); font-size: 10px; min-height: 22px; color: #FFF; }
+    .wt-hl { outline: 2px solid #F43F5E; outline-offset: 2px; border-radius: 5px; }
+    .wt-tog { width: 28px; height: 15px; border-radius: 99px; background: #3B445E; position: relative; transition: .25s; }
+    .wt-tog::after { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #FFF; position: absolute; top: 2px; left: 2px; transition: .25s; }
+    .wt-tog.on { background: #22C55E; }
+    .wt-tog.on::after { left: 15px; }
+    .wt-cur { position: absolute; width: 17px; height: 17px; pointer-events: none; transition: left .5s ease, top .5s ease; z-index: 5; }
+    .wt-foot { display: flex; align-items: center; gap: 9px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; }
+    .step-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+
+    /* Lane cards & Play Store Rating Bars */
+    .lane-card { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 11px; position: relative; }
+    .lane-card.rec { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .lane-art { width: 100%; height: 110px; object-fit: cover; border-radius: 11px; border: 1px solid var(--border); }
+    .bar-track { height: 7px; border-radius: 99px; background: var(--bg-elev); overflow: hidden; flex: 1; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    /* VIP Banners (12 Luxury Animated) */
+    .vip-ban { height: 86px; border-radius: 14px; position: relative; overflow: hidden; border: 1px solid var(--border-strong); background-size: 200% 200%; }
+    .b-obsidian { background: linear-gradient(120deg,#111116,#2B261B,#111116); animation: bannerFlow 8s ease infinite; }
+    .b-slate { background: linear-gradient(120deg,#151B26,#2A364B,#151B26); }
+    .b-gold { background: linear-gradient(120deg,#302206,#C29424,#F2D479,#3A2A08); animation: bannerFlow 6s ease infinite; }
+    .b-champagne { background: linear-gradient(120deg,#3B2F18,#D4AF37,#5C4820); animation: bannerFlow 7s ease infinite; }
+    .b-emerald { background: linear-gradient(120deg,#052219,#0D6E4E,#34D399,#0A2D21); animation: bannerFlow 6s ease infinite; }
+    .b-cobalt { background: linear-gradient(120deg,#071A38,#1D4ED8,#60A5FA,#0D254F); animation: bannerFlow 6s ease infinite; }
+    .b-nebula { background: linear-gradient(120deg,#1B0A36,#5B21B6,#A855F7,#1E123B); animation: bannerFlow 7s ease infinite; }
+    .b-crimson { background: linear-gradient(120deg,#2D0614,#9F1239,#F472B6,#3B091B); animation: bannerFlow 6s ease infinite; }
+    .b-aurora { background: linear-gradient(120deg,#042F2E,#0F766E,#6D28D9,#1E1B4B); animation: bannerFlow 8s ease infinite; }
+    .b-platinum { background: linear-gradient(120deg,#1E293B,#94A3B8,#F1F5F9,#334155); animation: bannerFlow 6s ease infinite; }
+    .b-solar { background: linear-gradient(120deg,#431407,#C2410C,#FBBF24,#431407); animation: bannerFlow 5s ease infinite; }
+    .b-royal { background: linear-gradient(120deg,#070709,#2C220B,#D4AF37,#070709,#5B4414); animation: bannerFlow 5s ease infinite; }
+
+    /* Admin layout */
+    .admin-layout { display: grid; gap: 16px; grid-template-columns: 1fr; }
+    @media (min-width: 960px) { .admin-layout { grid-template-columns: 230px 1fr; align-items: start; } }
+    .admin-side { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    @media (min-width: 960px) { .admin-side { flex-direction: column; position: sticky; top: 76px; } }
+    .adm-nav {
+      padding: 10px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
+      color: var(--muted); background: var(--bg-soft); border: 1px solid var(--border);
+      text-align: left; white-space: nowrap; display: flex; align-items: center; gap: 8px;
+    }
+    .adm-nav.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    /* Tables & Chat */
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 560px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg-soft); color: var(--muted); font-weight: 700; }
+    .chat-log { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 13px; }
+    .chat-item { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .chat-item.adm { border-color: var(--border-strong); background: var(--accent-soft); }
+    .chk-circle { stroke-dasharray: 166; stroke-dashoffset: 166; animation: drawCheck .6s ease forwards; }
+    .chk-mark { stroke-dasharray: 48; stroke-dashoffset: 48; animation: drawCheck .35s .45s ease forwards; }
+
+    @media print {
+      .header, .status-strip, .bnav, .co-sticky-bar, .fab-cs, .no-print { display: none !important; }
+      body, .card { background: #FFF !important; color: #000 !important; border-color: #CCC !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="drawer-root"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-stack"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =====================================================================
+       1. SAFE STORAGE HELPER (try/catch + memory fallback + Quota warning)
+       ===================================================================== */
+    const MEM = {};
+    const safeStorage = {
+      get(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (raw === null) return (key in MEM) ? MEM[key] : fallback;
+          return JSON.parse(raw);
+        } catch (e) {
+          return (key in MEM) ? MEM[key] : fallback;
+        }
+      },
+      set(key, val) {
+        MEM[key] = val;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch (e) {
+          if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+            toast('Penyimpanan penuh! Kompres/hapus gambar besar di Admin.', 'warn');
+          }
+          return false;
+        }
+      },
+      remove(key) {
+        delete MEM[key];
+        try { window.localStorage.removeItem(key); } catch (e) {}
+      }
+    };
+
+    /* =====================================================================
+       2. INLINE SVG ICON SET (ZERO EXTERNAL JS CDN)
+       ===================================================================== */
+    const I = {
+      menu: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+      back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+      arrowR: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>',
+      home: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',
+      bolt: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      cart: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>',
+      palette: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7h2a5.5 5.5 0 0 0 5.5-5.5C22 6 17.5 2 12 2z"/></svg>',
+      user: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+      search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
+      chat: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      shield: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+      star: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z"/></svg>',
+      copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+      check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+      x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+      upload: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+      download: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+      clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+      pause: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+      eye: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+      crown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-2-10-4.5 4L12 6l-2.5 6L5 8l-2 10z"/></svg>',
+      trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>',
+      edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+      plus: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+      send: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',
+      settings: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.2.6.8 1 1.5 1H21a2 2 0 1 1 0 4h-.09c-.7 0-1.3.4-1.51 1z"/></svg>',
+      robux: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/></svg>',
+      cursor: '<svg viewBox="0 0 24 24" fill="#FFF" stroke="#000" stroke-width="1.6"><path d="M5 3l14 9-6.5 1.2L10 20z"/></svg>'
+    };
+
+    /* =====================================================================
+       3. CONSTANTS, THEMES, VIP TIERS, BANNERS & DEFAULT SEED DATA
+       ===================================================================== */
+    const STORE_KEY = 'omg_store_v3_clean';
+    const THEMES = [
+      { id: 'obsidian-gold', name: 'Obsidian Gold', sw: '#D4AF37' },
+      { id: 'midnight-cobalt', name: 'Midnight Cobalt', sw: '#3B82F6' },
+      { id: 'emerald-slate', name: 'Emerald Slate', sw: '#10B981' },
+      { id: 'berry-plum', name: 'Berry Plum', sw: '#F472B6' },
+      { id: 'alabaster-light', name: 'Alabaster Light', sw: '#F5F3EE' },
+      { id: 'sakura-milk', name: 'Sakura Milk', sw: '#DB2777' }
+    ];
+    const LAYOUTS = [
+      { id: 'hybrid', name: 'Hybrid 3-in-1' },
+      { id: 'direct', name: 'Direct Order' },
+      { id: 'bento', name: 'Bento Modular' },
+      { id: 'deck', name: 'Playful Deck' }
+    ];
+    const VIP_TIERS = [
+      { id: 'guest', name: 'Tamu', discount: 0, min: 0 },
+      { id: 'reguler', name: 'Reguler', discount: 0, min: 0 },
+      { id: 'silver', name: 'Silver', discount: 2, min: 100000 },
+      { id: 'gold', name: 'Gold', discount: 4, min: 350000 },
+      { id: 'platinum', name: 'Platinum', discount: 6, min: 800000 },
+      { id: 'royal', name: 'Black Royal', discount: 8, min: 1500000 }
+    ];
+    const BANNERS = [
+      { id: 'b-obsidian', name: 'Obsidian Classic', minTier: 'reguler' },
+      { id: 'b-slate', name: 'Midnight Slate', minTier: 'reguler' },
+      { id: 'b-gold', name: 'Champagne Gold', minTier: 'silver' },
+      { id: 'b-champagne', name: 'Atelier Gold', minTier: 'silver' },
+      { id: 'b-emerald', name: 'Emerald Crown', minTier: 'gold' },
+      { id: 'b-cobalt', name: 'Cobalt Pulse', minTier: 'gold' },
+      { id: 'b-nebula', name: 'Violet Nebula', minTier: 'gold' },
+      { id: 'b-crimson', name: 'Crimson Velvet', minTier: 'platinum' },
+      { id: 'b-aurora', name: 'Nordic Aurora', minTier: 'platinum' },
+      { id: 'b-platinum', name: 'Liquid Platinum', minTier: 'platinum' },
+      { id: 'b-solar', name: 'Solar Flare', minTier: 'royal' },
+      { id: 'b-royal', name: 'Black Royal VIP', minTier: 'royal' }
+    ];
+    const LANES = {
+      username: { id: 'username', title: 'Robux via Username', short: 'Via Username', eta: '±1–5 menit', prep: 'Username Roblox saja', note: 'Tanpa password • Tanpa pajak 30% • Tanpa pending 5 hari' },
+      gamepass: { id: 'gamepass', title: 'Robux Gamepass PO', short: 'Via Gamepass', eta: 'Pending ±5 hari', prep: 'Username + Buat Gamepass', note: 'Paling murah • Kalkulator pajak 30% otomatis' },
+      login: { id: 'login', title: 'Robux via Login', short: 'Via Login', eta: '±15–30 menit', prep: 'Username, password, 5 backup code', note: 'Auto-Mask & Self-Destruct saat selesai' }
+    };
+    const PM_TYPES = [
+      { id: 'qris', label: 'QRIS' },
+      { id: 'ewallet', label: 'E-Wallet' },
+      { id: 'bank', label: 'Transfer Bank' },
+      { id: 'pulsa', label: 'Pulsa / No. Telpon' },
+      { id: 'custom', label: 'Lainnya' }
+    ];
+
+    function normalizeLane(lane) {
+      if (lane === 'gamepass' || lane === 'login') return lane;
+      return 'username';
+    }
+
+    function makeDefaultState() {
+      return {
+        settings: {
+          storeName: 'OMG STORE',
+          storeStatus: 'OPEN',
+          whatsapp: '6281288997766',
+          waGreeting: 'Halo Admin OMG STORE, saya ingin konfirmasi pesanan:',
+          theme: 'obsidian-gold',
+          homeLayout: 'hybrid',
+          heroBadge: 'PROMO MEMBER VIP DISKON HINGGA 8%',
+          heroTitle: 'Top Up Robux Cepat, Aman & Transparan.',
+          heroSubtitle: 'Pilih jalur Via Username, Via Gamepass, atau Via Login. Harga langsung update, pembayaran fleksibel, dan garansi 100%.',
+          heroImage: '',
+          heroScrim: 0.68,
+          logoImage: '',
+          laneArt: { username: '', gamepass: '', login: '' },
+          videoMode: 'builtin',
+          youtubeUrl: '',
+          videoDataUrl: '',
+          adminPin: 'admin123',
+          robloxProxyUrl: '',
+          supabaseUrl: '',
+          supabaseKey: '',
+          slowmodeSec: 3,
+          nominalPresets: [100, 200, 300, 400, 500, 600, 800, 1000]
+        },
+        rates: { username: 155, gamepass: 138, login: 148 },
+        stock: { username: 45000, gamepass: 150000, login: 20000 },
+        queue: { username: 2, gamepass: 4, login: 1 },
+        paymentMethods: [
+          { id: 'pm-qris', type: 'qris', name: 'QRIS All Payment', number: 'ID102600008899123', holder: 'OMG STORE OFFICIAL', fee: 0, instructions: 'Scan QRIS menggunakan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking.', image: '', active: true },
+          { id: 'pm-dana', type: 'ewallet', name: 'DANA', number: '081288997766', holder: 'OMG STORE', fee: 0, instructions: 'Transfer tepat sesuai total ke nomor DANA di atas.', image: '', active: true },
+          { id: 'pm-gopay', type: 'ewallet', name: 'GoPay', number: '081288997766', holder: 'OMG STORE', fee: 0, instructions: 'Kirim saldo GoPay sesuai nominal exact.', image: '', active: true },
+          { id: 'pm-ovo', type: 'ewallet', name: 'OVO', number: '081288997766', holder: 'OMG STORE', fee: 1000, instructions: 'Transfer ke nomor OVO aktif kami.', image: '', active: true },
+          { id: 'pm-spay', type: 'ewallet', name: 'ShopeePay', number: '081288997766', holder: 'OMG STORE', fee: 0, instructions: 'Kirim ShopeePay tanpa biaya tambahan.', image: '', active: true },
+          { id: 'pm-bca', type: 'bank', name: 'Bank BCA', number: '7410882291', holder: 'PT OMG Digital Nusantara', fee: 0, instructions: 'Transfer melalui m-BCA atau ATM ke rekening di atas.', image: '', active: true },
+          { id: 'pm-bri', type: 'bank', name: 'Bank BRI', number: '034101002299501', holder: 'PT OMG Digital Nusantara', fee: 0, instructions: 'Transfer BRI / BRImo ke rekening di atas.', image: '', active: true },
+          { id: 'pm-seabank', type: 'bank', name: 'SeaBank', number: '901288334455', holder: 'OMG STORE', fee: 0, instructions: 'Bebas biaya transfer dari ShopeePay & sesama SeaBank.', image: '', active: true },
+          { id: 'pm-pulsa', type: 'pulsa', name: 'Pulsa Telkomsel', number: '081288997766', holder: 'OMG STORE (Rate 0.85)', fee: 2500, instructions: 'Kirim bagi pulsa Telkomsel ke nomor di atas lalu upload bukti.', image: '', active: true }
+        ],
+        vouchers: [
+          { id: 'v1', code: 'OMG10', type: 'percent', value: 10, minOrder: 20000, quota: 100, used: 4, active: true },
+          { id: 'v2', code: 'NEWUSER', type: 'flat', value: 3000, minOrder: 15000, quota: 50, used: 7, active: true },
+          { id: 'v3', code: 'FLASH50', type: 'flat', value: 5000, minOrder: 50000, quota: 25, used: 2, active: true }
+        ],
+        flashDrop: {
+          active: true, title: 'Flash Drop Akhir Pekan', lane: 'gamepass',
+          amount: 500, promoPrice: 61000, quota: 12, sold: 7,
+          endsAt: Date.now() + 1000 * 60 * 60 * 6
+        },
+        users: [
+          { id: 'u1', name: 'Arya Kencana', roblox: 'AryaKencana', role: 'gold', spent: 420000, banner: 'b-gold', avatar: '', banned: false },
+          { id: 'u2', name: 'Nadia Sky', roblox: 'NadiaSky', role: 'royal', spent: 1850000, banner: 'b-royal', avatar: '', banned: false },
+          { id: 'u3', name: 'Raka Builds', roblox: 'RakaBuilds', role: 'silver', spent: 145000, banner: 'b-cobalt', avatar: '', banned: false }
+        ],
+        currentUserId: 'u1',
+        orders: [
+          {
+            id: 'OMG-104201', lane: 'gamepass', username: 'RakaBuilds', amount: 200, grossPrice: 286,
+            subtotal: 27600, vipDiscount: 552, voucherDiscount: 0, paymentFee: 0, total: 27048,
+            paymentMethod: { id: 'pm-qris', name: 'QRIS All Payment', type: 'qris', number: 'ID102600008899123', holder: 'OMG STORE OFFICIAL' },
+            status: 'Diproses', whatsapp: '081234567890', note: '', proof: '',
+            createdAt: Date.now() - 1000 * 60 * 60 * 10,
+            pendingUntil: Date.now() + 1000 * 60 * 60 * 110,
+            credentials: null, credWiped: false, credRevealed: false
+          },
+          {
+            id: 'OMG-104198', lane: 'username', username: 'NadiaSky', amount: 300, grossPrice: 0,
+            subtotal: 46500, vipDiscount: 3720, voucherDiscount: 0, paymentFee: 0, total: 42780,
+            paymentMethod: { id: 'pm-dana', name: 'DANA', type: 'ewallet', number: '081288997766', holder: 'OMG STORE' },
+            status: 'Selesai', whatsapp: '081299990000', note: '', proof: '',
+            createdAt: Date.now() - 1000 * 60 * 60 * 28,
+            pendingUntil: null,
+            credentials: null, credWiped: false, credRevealed: false
+          }
+        ],
+        reviews: [
+          { id: 'r1', lane: 'gamepass', user: 'RakaBuilds', vip: 'Silver', stars: 5, text: 'Kalkulator 286 R$ akurat banget, panduannya jelas jadi langsung ketemu!', photo: '', verified: true, helpful: 14, reply: 'Terima kasih banyak kak! Ditunggu order berikutnya.', date: '1 hari lalu' },
+          { id: 'r2', lane: 'username', user: 'NadiaSky', vip: 'Black Royal', stars: 5, text: 'Via Username 2 menit langsung masuk tanpa password, mantap!', photo: '', verified: true, helpful: 19, reply: '', date: '2 hari lalu' },
+          { id: 'r3', lane: 'login', user: 'AryaKencana', vip: 'Gold', stars: 5, text: 'Suka banget fitur auto-mask & self-destruct backup code, berasa aman.', photo: '', verified: true, helpful: 11, reply: 'Keamanan akun selalu prioritas OMG STORE kak.', date: '3 hari lalu' },
+          { id: 'r4', lane: 'gamepass', user: 'DinaPlayz', vip: 'Reguler', stars: 5, text: 'Harga paling bersaing dan admin fast respon di WhatsApp.', photo: '', verified: true, helpful: 9, reply: '', date: '4 hari lalu' }
+        ],
+        messages: [
+          { id: 'm1', ch: 'umum', userId: 'u2', user: 'NadiaSky', role: 'Black Royal', banner: 'b-royal', text: 'Selamat datang di Member Lounge OMG STORE! Jangan pernah bagikan password di chat publik ya.', replyTo: '', orderId: '', pinned: true, likes: 12, reports: 0, time: '09:10' },
+          { id: 'm2', ch: 'testimoni', userId: 'u3', user: 'RakaBuilds', role: 'Silver', banner: 'b-cobalt', text: 'Baru order 200 R$ Via Gamepass, instruksinya gampang banget.', replyTo: '', orderId: 'OMG-104201', pinned: false, likes: 6, reports: 0, time: '11:25' },
+          { id: 'm3', ch: 'promo', userId: 'u1', user: 'AryaKencana', role: 'Gold', banner: 'b-gold', text: 'Pakai kode OMG10 buat potongan 10% minimal belanja 20rb.', replyTo: '', orderId: '', pinned: false, likes: 8, reports: 0, time: '13:40' }
+        ],
+        auditLogs: [
+          { time: '00:00', text: 'OMG STORE siap dijalankan (Mode Demo Lokal).' }
+        ]
+      };
+    }
+
+    let state = safeStorage.get(STORE_KEY, null) || makeDefaultState();
+    function persist() { safeStorage.set(STORE_KEY, state); }
+    function logAudit(text) {
+      const d = new Date();
+      const t = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      state.auditLogs.unshift({ time: t, text });
+      if (state.auditLogs.length > 60) state.auditLogs.pop();
+      persist();
+    }
+
+    /* Ephemeral UI state (Cart always starts EMPTY; Checkout isolated) */
+    const ui = {
+      route: 'home', // home | checkout | pricelist | track | reviews | lounge | profile | admin
+      cart: [],
+      directLane: 'username',
+      directAmt: 200,
+      budgetInput: 50000,
+      wizard: { q1: 'cepat', q2: 'tidak' },
+      revFilter: 'all',
+      loungeCh: 'umum',
+      replyToMsg: '',
+      trackQuery: '',
+      adminUnlocked: false,
+      adminTab: 'dash', // dash | orders | payments | prices | media | community | online
+      orderFilter: 'all',
+      orderSearch: '',
+      wtTick: 0,
+      wtPlaying: [true, true, true],
+      lastChatSentAt: 0,
+      co: {
+        mode: 'direct',
+        lane: 'username',
+        step: 1,
+        amount: 200,
+        username: '',
+        avatarLoading: false,
+        avatarReady: false,
+        avatarUrl: '',
+        displayName: '',
+        avatarSource: 'demo',
+        whatsapp: '',
+        note: '',
+        password: '',
+        backupCodes: '',
+        loginConsent: false,
+        gpUrl: '',
+        gpConfirm: false,
+        gpDemoFound: true,
+        gpVerified: false,
+        gpPassId: '',
+        pmId: '',
+        voucherCode: '',
+        appliedVoucher: null,
+        proof: '',
+        timerSec: 900,
+        lastOrderId: ''
+      }
+    };
+
+    /* =====================================================================
+       4. HELPERS (FORMAT, ESCAPE, IMAGE COMPRESS, COPY, TOAST, AVATAR)
+       ===================================================================== */
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function rp(n) { return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
+    function num(n) { return Math.round(Number(n) || 0).toLocaleString('id-ID'); }
+    function gpGross(net) { return Math.ceil((Number(net) || 0) / 0.7); }
+    function currentUser() { return state.users.find(u => u.id === state.currentUserId) || null; }
+    function userTier(u) {
+      const target = u || currentUser();
+      if (!target) return VIP_TIERS[0];
+      return VIP_TIERS.find(t => t.id === target.role) || VIP_TIERS[1];
+    }
+    function activePaymentMethods() { return state.paymentMethods.filter(p => p.active); }
+    function calcCheckoutTotals() {
+      const co = ui.co;
+      const lane = normalizeLane(co.lane);
+      const rate = Number(state.rates[lane]) || 140;
+      const subtotal = co.amount * rate;
+      const tier = userTier();
+      const vipDiscount = Math.round(subtotal * (tier.discount / 100));
+      let voucherDiscount = 0;
+      if (co.appliedVoucher) {
+        const v = co.appliedVoucher;
+        voucherDiscount = v.type === 'percent' ? Math.round(subtotal * (v.value / 100)) : Number(v.value) || 0;
+      }
+      const pm = state.paymentMethods.find(p => p.id === co.pmId) || activePaymentMethods()[0] || null;
+      const fee = pm ? (Number(pm.fee) || 0) : 0;
+      const total = Math.max(1000, subtotal - vipDiscount - voucherDiscount + fee);
+      return { subtotal, vipDiscount, voucherDiscount, fee, total, pm, tier };
+    }
+    function toast(msg, type = 'ok') {
+      const root = document.getElementById('toast-root');
+      if (!root) return;
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      el.innerHTML = `${type === 'err' ? I.x : type === 'warn' ? I.bolt : I.check}<span>${esc(msg)}</span>`;
+      root.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2800);
+    }
+    function copyText(txt, msg = 'Berhasil disalin!') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+        toast(msg, 'ok');
+      } catch (e) { toast('Gagal menyalin teks', 'err'); }
+    }
+    function compressImg(file, maxW, quality, asPng, cb) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+          const c = document.createElement('canvas');
+          c.width = Math.max(1, Math.round(img.width * scale));
+          c.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          cb(c.toDataURL(asPng ? 'image/png' : 'image/jpeg', quality));
+        };
+        img.onerror = () => toast('File gambar tidak valid', 'err');
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function robloxAvatarSvg(name, size = 44) {
+      const clean = (name || 'OMG').replace('@', '').trim() || 'OMG';
+      let h = 0;
+      for (let i = 0; i < clean.length; i++) h = clean.charCodeAt(i) + ((h << 5) - h);
+      const hue = Math.abs(h) % 360;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="display:block;background:hsl(${hue},38%,22%)">
+        <rect x="20" y="13" width="24" height="24" rx="8" fill="hsl(${(hue + 20) % 360},65%,76%)"/>
+        <rect x="13" y="40" width="38" height="26" rx="10" fill="hsl(${(hue + 190) % 360},55%,48%)"/>
+        <circle cx="28" cy="24" r="2.2" fill="#141418"/>
+        <circle cx="36" cy="24" r="2.2" fill="#141418"/>
+        <path d="M27 30q5 3.5 10 0" fill="none" stroke="#141418" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    function defaultHeroSvg() {
+      return `<svg class="hero-img" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#29200C"/><stop offset="55%" stop-color="#12141B"/><stop offset="100%" stop-color="#1D1A12"/>
+          </linearGradient>
+          <radialGradient id="gl" cx="78%" cy="32%" r="48%">
+            <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.32"/><stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="420" fill="url(#hg)"/>
+        <rect width="1200" height="420" fill="url(#gl)"/>
+        <g opacity="0.16" stroke="#D4AF37" stroke-width="1">
+          <path d="M0 105h1200M0 210h1200M0 315h1200M240 0v420M480 0v420M720 0v420M960 0v420"/>
+        </g>
+        <g transform="translate(860,65)">
+          <polygon points="110,12 206,68 206,178 110,234 14,178 14,68" fill="none" stroke="#D4AF37" stroke-width="4" opacity="0.65"/>
+          <polygon points="110,48 175,86 175,160 110,198 45,160 45,86" fill="#D4AF37" fill-opacity="0.14" stroke="#F0D06B" stroke-width="2"/>
+          <rect x="86" y="98" width="48" height="48" rx="9" fill="#D4AF37" opacity="0.85"/>
+        </g>
+      </svg>`;
+    }
+
+    function startDirectCheckout(lane, amount) {
+      const cleanLane = normalizeLane(lane);
+      const pmList = activePaymentMethods();
+      ui.co = {
+        mode: 'direct',
+        lane: cleanLane,
+        step: 1,
+        amount: Math.max(50, Math.min(5000, Number(amount) || 200)),
+        username: ui.co.username || '',
+        avatarLoading: false,
+        avatarReady: !!(ui.co.username && ui.co.username.trim().length >= 3),
+        avatarUrl: ui.co.avatarUrl || '',
+        displayName: ui.co.displayName || '',
+        avatarSource: ui.co.avatarSource || 'demo',
+        whatsapp: ui.co.whatsapp || '',
+        note: '',
+        password: '',
+        backupCodes: '',
+        loginConsent: false,
+        gpUrl: '',
+        gpConfirm: false,
+        gpDemoFound: true,
+        gpVerified: false,
+        gpPassId: '',
+        pmId: pmList[0]?.id || '',
+        voucherCode: '',
+        appliedVoucher: null,
+        proof: '',
+        timerSec: 900,
+        lastOrderId: ''
+      };
+      ui.route = 'checkout';
+      closeModal(); closeDrawer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.settings.theme || 'obsidian-gold');
+      document.title = `${state.settings.storeName} — Top Up Robux Aman & Cepat`;
+    }
+
+    /* =====================================================================
+       5. HEADER, DRAWER, BOTTOM NAV, FOOTER & MODALS
+       ===================================================================== */
+    function renderHeader() {
+      const s = state.settings;
+      const u = currentUser();
+      const nav = [
+        ['home', 'Beranda'], ['pricelist', 'Harga'], ['track', 'Cek Pesanan'],
+        ['reviews', 'Rating'], ['lounge', 'Lounge'], ['admin', 'Admin']
+      ];
+      return `
+        <div class="status-strip">
+          <span class="live-dot"></span> ${esc(s.storeName)} · Status: <strong>${esc(s.storeStatus)}</strong>
+          · Antrian: U ${state.queue.username} | G ${state.queue.gamepass} | L ${state.queue.login}
+        </div>
+        <header class="header">
+          <div class="wrap header-in">
+            <div class="h-left">
+              <button class="icon-btn" data-action="open-drawer" aria-label="Menu">${I.menu}</button>
+              <button class="brand" data-action="nav" data-route="home">
+                <span class="brand-logo">${s.logoImage ? `<img src="${s.logoImage}" alt="Logo">` : 'O'}</span>
+                <span>${esc(s.storeName)}</span>
+              </button>
+            </div>
+            <nav class="desk-nav">
+              ${nav.map(([id, lbl]) => `<button class="nav-btn ${ui.route === id ? 'active' : ''}" data-action="nav" data-route="${id}">${lbl}</button>`).join('')}
+            </nav>
+            <div class="h-right">
+              <button class="demo-pill" data-action="open-demo">${I.bolt}<span>Demo</span></button>
+              <button class="icon-btn" data-action="open-theme" aria-label="Tema">${I.palette}</button>
+              <button class="icon-btn" data-action="open-cart" aria-label="Keranjang">${I.cart}${ui.cart.length ? `<span class="badge-cnt">${ui.cart.length}</span>` : ''}</button>
+              <button class="icon-btn" data-action="nav" data-route="profile" aria-label="Akun" title="${u ? esc(u.name) : 'Masuk'}">${I.user}</button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderBottomNav() {
+      if (ui.route === 'checkout') return '';
+      const tabs = [
+        ['home', 'Beranda', I.home],
+        ['pricelist', 'Harga', I.robux],
+        ['lounge', 'Chat', I.chat],
+        ['track', 'Cek', I.search],
+        ['profile', 'Akun', I.user]
+      ];
+      return `<nav class="bnav">
+        ${tabs.map(([id, lbl, ic]) => `<button class="bnav-btn ${ui.route === id ? 'active' : ''}" data-action="nav" data-route="${id}">${ic}<span>${lbl}</span></button>`).join('')}
+      </nav>`;
+    }
+
+    function renderFooter() {
+      if (ui.route === 'checkout') return '';
+      return `
+        <footer class="wrap no-print" style="margin-top:28px;padding-top:18px;border-top:1px solid var(--border);font-size:12px">
+          <div class="between" style="flex-wrap:wrap;gap:12px">
+            <div>
+              <strong class="display" style="font-size:14px">${esc(state.settings.storeName)}</strong>
+              <p class="muted">Top Up Robux Via Username, Gamepass &amp; Login.</p>
+            </div>
+            <div class="row">
+              <button class="pill" data-action="nav" data-route="pricelist">Price List</button>
+              <button class="pill" data-action="nav" data-route="track">Cek Pesanan</button>
+              <button class="pill" data-action="nav" data-route="reviews">Rating</button>
+              <button class="pill" data-action="open-video">Video Tutorial</button>
+              <button class="pill" data-action="nav" data-route="admin">Admin Panel</button>
+            </div>
+          </div>
+        </footer>
+        <button class="fab-cs no-print" data-action="open-cs">${I.chat}<span>Chat CS</span></button>
+      `;
+    }
+
+    function closeDrawer() { document.getElementById('drawer-root').innerHTML = ''; }
+    function closeModal() { document.getElementById('modal-root').innerHTML = ''; }
+    function openModal(html, wide = false) {
+      document.getElementById('modal-root').innerHTML = `<div class="modal-bg" data-action="modal-bg"><div class="modal-box ${wide ? 'wide' : ''}">${html}</div></div>`;
+    }
+    function openDrawer() {
+      const links = [
+        ['home', 'Beranda', I.home],
+        ['pricelist', 'Price List & Komparator', I.robux],
+        ['track', 'Cek Pesanan', I.search],
+        ['reviews', 'Rating & Ulasan', I.star],
+        ['lounge', 'Member Lounge', I.chat],
+        ['profile', 'Akun & VIP Banner', I.crown],
+        ['admin', 'Admin Console (7 Modul)', I.settings]
+      ];
+      document.getElementById('drawer-root').innerHTML = `
+        <div class="drawer-wrap">
+          <div class="drawer-bg" data-action="close-drawer"></div>
+          <aside class="drawer-box">
+            <div class="between" style="padding:16px;border-bottom:1px solid var(--border)">
+              <span class="brand"><span class="brand-logo">${state.settings.logoImage ? `<img src="${state.settings.logoImage}">` : 'O'}</span>${esc(state.settings.storeName)}</span>
+              <button class="icon-btn" data-action="close-drawer">${I.x}</button>
+            </div>
+            <div class="stack" style="padding:12px;flex:1">
+              ${links.map(([id, lbl, ic]) => `<button class="btn ${ui.route === id ? 'btn-primary' : 'btn-ghost'} btn-block" style="justify-content:flex-start" data-action="nav" data-route="${id}">${ic}<span>${lbl}</span></button>`).join('')}
+              <button class="btn btn-secondary btn-block" style="justify-content:flex-start" data-action="open-wizard">${I.bolt}<span>Bantu Aku Pilih Jalur</span></button>
+              <button class="btn btn-secondary btn-block" style="justify-content:flex-start" data-action="open-video">${I.play}<span>Video Tutorial Gamepass</span></button>
+            </div>
+            <div style="padding:14px;border-top:1px solid var(--border)" class="stack">
+              <div class="between"><span class="muted" style="font-size:12px">VIP Aktif</span><span class="pill pill-accent">${esc(userTier().name)} (-${userTier().discount}%)</span></div>
+              <button class="btn btn-secondary btn-sm btn-block" data-action="open-theme">${I.palette}<span>Ganti Tema &amp; Layout</span></button>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function openDemoModal() {
+      openModal(`
+        <div class="between" style="margin-bottom:12px"><h3>Quick Demo &amp; Test Hub</h3><button class="icon-btn" data-action="close-modal">${I.x}</button></div>
+        <div class="grid g2">
+          <button class="btn btn-primary" data-action="go-buy" data-lane="username" data-amt="200">Test Via Username</button>
+          <button class="btn btn-secondary" data-action="go-buy" data-lane="gamepass" data-amt="200">Test Via Gamepass</button>
+          <button class="btn btn-secondary" data-action="go-buy" data-lane="login" data-amt="300">Test Via Login</button>
+          <button class="btn btn-secondary" data-action="adm-jump" data-tab="payments">Edit Pembayaran &amp; QRIS</button>
+          <button class="btn btn-secondary" data-action="adm-jump" data-tab="media">Upload Hero &amp; Logo</button>
+          <button class="btn btn-secondary" data-action="adm-jump" data-tab="online">Siap Online (Proxy/Backup)</button>
+          <button class="btn btn-ghost" data-action="open-wizard">Quiz Bantu Pilih</button>
+          <button class="btn btn-danger" data-action="reset-all">Reset Data Demo</button>
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)" class="stack">
+          <span class="muted" style="font-size:12px">Ganti Role / Akun Cepat:</span>
+          <div class="row">
+            ${VIP_TIERS.map(t => `<button class="btn ${userTier().id === t.id ? 'btn-primary' : 'btn-ghost'} btn-xs" data-action="switch-role" data-role="${t.id}">${t.name}</button>`).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function openThemeModal() {
+      openModal(`
+        <div class="between" style="margin-bottom:12px"><h3>Tema &amp; Layout Beranda</h3><button class="icon-btn" data-action="close-modal">${I.x}</button></div>
+        <div class="label" style="margin-bottom:8px">6 Preset Tema Warna</div>
+        <div class="grid g2" style="margin-bottom:16px">
+          ${THEMES.map(t => `<button class="btn ${state.settings.theme === t.id ? 'btn-primary' : 'btn-secondary'}" style="justify-content:flex-start" data-action="set-theme" data-theme="${t.id}"><span style="width:14px;height:14px;border-radius:50%;background:${t.sw};border:1px solid rgba(0,0,0,.3)"></span>${t.name}</button>`).join('')}
+        </div>
+        <div class="label" style="margin-bottom:8px">4 Mode Layout Beranda</div>
+        <div class="grid g2">
+          ${LAYOUTS.map(l => `<button class="btn ${state.settings.homeLayout === l.id ? 'btn-primary' : 'btn-secondary'}" data-action="set-layout" data-layout="${l.id}">${l.name}</button>`).join('')}
+        </div>
+      `);
+    }
+
+    function openCartModal() {
+      const sum = ui.cart.reduce((a, b) => a + b.price, 0);
+      openModal(`
+        <div class="between" style="margin-bottom:12px"><h3>Keranjang (${ui.cart.length})</h3><button class="icon-btn" data-action="close-modal">${I.x}</button></div>
+        ${ui.cart.length ? `
+          <div class="stack" style="margin-bottom:14px">
+            ${ui.cart.map((it, idx) => `<div class="card-soft between"><div><strong>${num(it.amount)} R$ · ${esc(LANES[it.lane].short)}</strong><div class="muted mono" style="font-size:12px">${rp(it.price)}</div></div><button class="btn btn-danger btn-xs" data-action="cart-del" data-idx="${idx}">${I.trash}</button></div>`).join('')}
+            <div class="between"><span>Total Estimasi</span><strong class="mono t-accent">${rp(sum)}</strong></div>
+            <button class="btn btn-primary btn-block" data-action="cart-checkout">Lanjut Checkout Item Pertama</button>
+          </div>
+        ` : `<div class="card-soft" style="text-align:center;padding:24px"><p class="muted">Keranjang masih kosong. Gunakan Direct Order di Beranda agar lebih cepat!</p></div>`}
+      `);
+    }
+
+    function openWizardModal() {
+      const rec = (ui.wizard.q1 === 'cepat' && ui.wizard.q2 === 'tidak') ? 'username' : (ui.wizard.q1 === 'cepat' && ui.wizard.q2 === 'boleh') ? 'login' : 'gamepass';
+      openModal(`
+        <div class="between" style="margin-bottom:12px"><h3>Bantu Aku Pilih Jalur</h3><button class="icon-btn" data-action="close-modal">${I.x}</button></div>
+        <div class="stack">
+          <div class="field"><span class="label">1. Kamu lebih pilih yang...</span>
+            <div class="grid g2">
+              <button class="btn ${ui.wizard.q1 === 'cepat' ? 'btn-primary' : 'btn-secondary'}" data-action="wiz-q" data-q="1" data-v="cepat">${I.bolt} Cepat masuk</button>
+              <button class="btn ${ui.wizard.q1 === 'murah' ? 'btn-primary' : 'btn-secondary'}" data-action="wiz-q" data-q="1" data-v="murah">Paling murah</button>
+            </div>
+          </div>
+          <div class="field"><span class="label">2. Boleh kasih password akun?</span>
+            <div class="grid g2">
+              <button class="btn ${ui.wizard.q2 === 'boleh' ? 'btn-primary' : 'btn-secondary'}" data-action="wiz-q" data-q="2" data-v="boleh">Boleh</button>
+              <button class="btn ${ui.wizard.q2 === 'tidak' ? 'btn-primary' : 'btn-secondary'}" data-action="wiz-q" data-q="2" data-v="tidak">Nggak mau</button>
+            </div>
+          </div>
+          <div class="card-soft between" style="border-color:var(--accent)">
+            <div><div class="muted" style="font-size:11px">Cocok buat kamu</div><strong>${esc(LANES[rec].title)}</strong><div class="muted" style="font-size:11px">${esc(LANES[rec].note)}</div></div>
+            <button class="btn btn-primary btn-sm" data-action="go-buy" data-lane="${rec}" data-amt="200">Pilih ${I.arrowR}</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openCsModal() {
+      const wa = (state.settings.whatsapp || '').replace(/\D/g, '');
+      const url = `https://wa.me/${wa}?text=${encodeURIComponent(state.settings.waGreeting)}`;
+      openModal(`
+        <div class="between" style="margin-bottom:12px"><h3>Chat CS &amp; Bantuan</h3><button class="icon-btn" data-action="close-modal">${I.x}</button></div>
+        <div class="stack">
+          <a class="btn btn-primary btn-block" href="${url}" target="_blank" rel="noopener">${I.chat} Chat WhatsApp Admin (${esc(state.settings.whatsapp)})</a>
+          <button class="btn btn-secondary btn-block" data-action="nav" data-route="lounge">Masuk Member Lounge</button>
+          <button class="btn btn-ghost btn-block" data-action="open-video">${I.play} Video Tutorial Gamepass</button>
+        </div>
+      `);
+    }
+
+    function openVideoModal() {
+      const s = state.settings;
+      const gross = gpGross(ui.co.amount || 200);
+      openModal(`
+        <div class="between" style="margin-bottom:12px">
+          <div><h3>Video Tutorial Gamepass</h3><p class="muted" style="font-size:12px">Harga exact saat ini: <strong class="mono t-accent">${gross} R$</strong></p></div>
+          <button class="icon-btn" data-action="close-modal">${I.x}</button>
+        </div>
+        ${s.videoMode === 'youtube' && s.youtubeUrl ? `
+          <iframe src="${esc(s.youtubeUrl)}" style="width:100%;height:260px;border:0;border-radius:12px" allowfullscreen></iframe>
+        ` : s.videoMode === 'upload' && s.videoDataUrl ? `
+          <video src="${s.videoDataUrl}" controls style="width:100%;max-height:280px;border-radius:12px;background:#000"></video>
+        ` : `
+          <div class="stack">
+            ${renderWalkthroughCard(0)}
+            ${renderWalkthroughCard(1)}
+            ${renderWalkthroughCard(2)}
+          </div>
+        `}
+      `, true);
+    }
+
+    /* =====================================================================
+       6. HOME PAGE (4 SWITCHABLE LAYOUTS + HERO UPLOAD + BENTO + DIRECT STRIP)
+       ===================================================================== */
+    function renderHome() {
+      const s = state.settings;
+      const layout = s.homeLayout || 'hybrid';
+      const prRate = state.rates[ui.directLane] || 140;
+      const est = ui.directAmt * prRate;
+      const fd = state.flashDrop;
+      const avgStars = (state.reviews.reduce((a, r) => a + r.stars, 0) / Math.max(1, state.reviews.length)).toFixed(1);
+
+      const hero = `
+        <section class="hero-box" style="margin-top:14px">
+          ${s.heroImage ? `<img class="hero-img" src="${s.heroImage}" alt="Hero Banner">` : defaultHeroSvg()}
+          <div class="hero-scrim" style="background:linear-gradient(to top, rgba(10,11,14,${Math.min(0.96, s.heroScrim + 0.18)}) 0%, rgba(10,11,14,${s.heroScrim * 0.65}) 55%, rgba(10,11,14,0.18) 100%)"></div>
+          <div class="hero-content">
+            <div class="row">
+              <span class="pill pill-accent">${I.crown} ${esc(s.heroBadge)}</span>
+              <span class="pill ${s.storeStatus === 'OPEN' ? 'pill-ok' : 'pill-warn'}">${esc(s.storeStatus)}</span>
+            </div>
+            <h1 class="hero-title">${esc(s.heroTitle)}</h1>
+            <p style="color:rgba(245,245,247,.82);max-width:600px;font-size:13.5px">${esc(s.heroSubtitle)}</p>
+            <div class="row" style="margin-top:4px">
+              <button class="btn btn-primary" data-action="go-buy" data-lane="${ui.directLane}" data-amt="${ui.directAmt}">${I.robux} Top Up Robux ${I.arrowR}</button>
+              <button class="btn btn-secondary" style="background:rgba(19,21,27,.85);color:#FFF" data-action="nav" data-route="track">${I.search} Cek Pesanan</button>
+              <button class="btn btn-ghost" style="color:#F5F5F7;border-color:rgba(255,255,255,.3)" data-action="open-wizard">Bantu Pilih</button>
+            </div>
+          </div>
+        </section>
+      `;
+
+      const directStrip = `
+        <section class="card stack" style="margin-top:14px;border-color:var(--border-strong)">
+          <div class="between">
+            <div><h3 style="font-size:16px">Direct Order Cepat</h3><p class="muted" style="font-size:12px">Pilih jalur &amp; nominal, langsung lanjut ke checkout terisolasi.</p></div>
+            <span class="pill pill-accent mono">${rp(est)}</span>
+          </div>
+          <div class="tabs">
+            ${['username', 'gamepass', 'login'].map(ln => `<button class="tab-btn ${ui.directLane === ln ? 'active' : ''}" data-action="d-lane" data-lane="${ln}">${esc(LANES[ln].short)}</button>`).join('')}
+          </div>
+          <div class="tabs">
+            ${s.nominalPresets.slice(0, 8).map(n => `<button class="tab-btn mono ${ui.directAmt === n ? 'active' : ''}" data-action="d-amt" data-amt="${n}">${num(n)} R$</button>`).join('')}
+          </div>
+          <div class="between">
+            <span class="muted" style="font-size:12px">${esc(LANES[ui.directLane].eta)} · ${esc(LANES[ui.directLane].prep)}</span>
+            <button class="btn btn-primary btn-sm" data-action="go-buy" data-lane="${ui.directLane}" data-amt="${ui.directAmt}">Order Sekarang ${I.arrowR}</button>
+          </div>
+        </section>
+      `;
+
+      const bento = `
+        <section class="grid g3" style="margin-top:14px">
+          <div class="card stack">
+            <div class="between"><span class="pill pill-ok"><span class="live-dot"></span> Stok &amp; Antrian</span><span class="muted" style="font-size:11px">Live</span></div>
+            <div class="stack" style="gap:7px;font-size:12.5px">
+              <div class="between"><span>Via Username</span><strong class="mono">${num(state.stock.username)} R$ · ${state.queue.username} antri</strong></div>
+              <div class="between"><span>Via Gamepass</span><strong class="mono">${num(state.stock.gamepass)} R$ · ${state.queue.gamepass} antri</strong></div>
+              <div class="between"><span>Via Login</span><strong class="mono">${num(state.stock.login)} R$ · ${state.queue.login} antri</strong></div>
+            </div>
+          </div>
+          <div class="card stack">
+            <div class="between"><span class="pill pill-err">${I.bolt} ${esc(fd.title)}</span><span class="mono muted" style="font-size:11px">Sisa ${Math.max(0, fd.quota - fd.sold)}</span></div>
+            <div><strong style="font-size:16px">${num(fd.amount)} Robux · ${esc(LANES[fd.lane].short)}</strong><div class="mono t-accent" style="font-size:18px;font-weight:700">${rp(fd.promoPrice)}</div></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, Math.round((fd.sold / Math.max(1, fd.quota)) * 100))}%"></div></div>
+            <button class="btn btn-primary btn-sm btn-block" data-action="go-buy" data-lane="${fd.lane}" data-amt="${fd.amount}">Klaim Flash Drop</button>
+          </div>
+          <div class="card stack">
+            <div class="between"><span class="pill pill-accent">${I.star} ${avgStars} / 5.0</span><span class="muted" style="font-size:11px">${state.reviews.length} ulasan</span></div>
+            <p class="muted" style="font-size:12px">"${esc(state.reviews[0]?.text || '')}"</p>
+            <div class="row"><button class="btn btn-secondary btn-sm" style="flex:1" data-action="nav" data-route="reviews">Semua Rating</button><button class="btn btn-ghost btn-sm" style="flex:1" data-action="nav" data-route="lounge">Chat Lounge</button></div>
+          </div>
+        </section>
+      `;
+
+      const lanesGrid = `
+        <section style="margin-top:18px">
+          <div class="between" style="margin-bottom:12px"><h2>Pilih Jalur <span class="t-accent">Top Up</span></h2><button class="btn btn-ghost btn-sm" data-action="open-wizard">Bantu Aku Pilih</button></div>
+          <div class="grid g3">
+            ${['username', 'gamepass', 'login'].map(ln => {
+              const m = LANES[ln]; const art = s.laneArt?.[ln];
+              return `<div class="lane-card">
+                ${art ? `<img src="${art}" class="lane-art" alt="${esc(m.title)}">` : ''}
+                <div class="between"><span class="pill">${esc(m.short)}</span><span class="mono t-accent" style="font-size:12px;font-weight:700">${rp(state.rates[ln])}/R$</span></div>
+                <h3 style="font-size:18px">${esc(m.title)}</h3>
+                <p class="muted" style="font-size:12px">${esc(m.note)}</p>
+                <div class="muted" style="font-size:12px">${I.clock} ${esc(m.eta)}</div>
+                <button class="btn btn-secondary btn-block" data-action="go-buy" data-lane="${ln}" data-amt="200">Order ${esc(m.short)} ${I.arrowR}</button>
+              </div>`;
+            }).join('')}
+          </div>
+        </section>
+      `;
+
+      if (layout === 'direct') return `<div class="wrap">${directStrip}${lanesGrid}${hero}</div>`;
+      if (layout === 'bento') return `<div class="wrap">${bento}${hero}${directStrip}${lanesGrid}</div>`;
+      if (layout === 'deck') return `<div class="wrap">${lanesGrid}${directStrip}${bento}</div>`;
+      return `<div class="wrap">${hero}${directStrip}${bento}${lanesGrid}</div>`;
+    }
+
+    /* =====================================================================
+       7. 4-STEP INTERACTIVE CHECKOUT FLOW (INLINE AVATAR + DYNAMIC PAYMENTS)
+       ===================================================================== */
+    function renderWalkthroughCard(idx) {
+      const gross = gpGross(ui.co.amount);
+      const ph = (ui.wtTick + idx) % 3;
+      const labels = [
+        'Buka Creator Hub → pilih game → klik Create a Pass',
+        `Nyalakan Item for Sale, matikan Managed Pricing, isi harga ${gross} R$`,
+        'Klik Save Changes, lalu tekan tombol Cek gamepass'
+      ];
+      let inner = '';
+      if (idx === 0) {
+        inner = `<div class="wt-grid"><div class="wt-side"><div>Basic</div><div>Monetization</div><div class="on">Passes</div></div>
+          <div class="wt-box"><div class="between"><strong>Passes</strong><span class="wt-btn ${ph === 0 ? 'wt-hl' : ''}">Create</span></div>
+          <div class="wt-inp ${ph === 1 ? 'wt-hl' : ''}">${ph >= 1 ? 'Name: OMG Pass' : ''}</div>
+          <div style="text-align:right"><span class="wt-btn ${ph === 2 ? 'wt-hl' : ''}">Create Pass</span></div></div></div>
+          <span class="wt-cur" style="left:${ph === 0 ? '76%' : ph === 1 ? '50%' : '74%'};top:${ph === 0 ? '40%' : ph === 1 ? '56%' : '74%'}">${I.cursor}</span>`;
+      } else if (idx === 1) {
+        inner = `<div class="wt-grid"><div class="wt-side"><div>Basic</div><div class="on">Sales</div></div>
+          <div class="wt-box"><div class="between"><span>Item for Sale</span><div class="wt-tog on"></div></div>
+          <div class="wt-inp ${ph === 1 ? 'wt-hl' : ''}">Price: ${ph >= 1 ? gross : ''} R$</div>
+          <div class="between"><span>Managed pricing</span><div class="wt-tog ${ph === 2 ? '' : 'on'}"></div></div></div></div>
+          <span class="wt-cur" style="left:${ph === 1 ? '55%' : '82%'};top:${ph === 0 ? '36%' : ph === 1 ? '56%' : '74%'}">${I.cursor}</span>`;
+      } else {
+        inner = `<div class="wt-grid"><div class="wt-side"><div>Passes</div><div class="on">OMG Pass</div></div>
+          <div class="wt-box"><div class="between"><span style="color:#22C55E">Active</span><span class="wt-btn ${ph === 0 ? 'wt-hl' : ''}">Save</span></div>
+          <div style="font-size:10px">Current price: <strong style="color:#D4AF37">${gross} R$</strong></div>
+          <div class="wt-inp ${ph === 2 ? 'wt-hl' : ''}" style="text-align:center;color:#22C55E">Siap Cek Gamepass</div></div></div>
+          <span class="wt-cur" style="left:${ph === 0 ? '76%' : '56%'};top:${ph === 0 ? '38%' : '74%'}">${I.cursor}</span>`;
+      }
+      return `<div class="wt-card"><div class="wt-scr"><div class="wt-top"><span>Creations</span>/<span>Passes</span><button style="margin-left:auto;color:#FFF" data-action="wt-tog" data-i="${idx}">${ui.wtPlaying[idx] ? I.pause : I.play}</button></div>${inner}</div>
+        <div class="wt-foot"><span class="step-dot">${idx + 1}</span><span>${esc(labels[idx])}</span></div></div>`;
+    }
+
+    function renderCheckout() {
+      const co = ui.co;
+      const lane = normalizeLane(co.lane);
+      const meta = LANES[lane];
+      const tot = calcCheckoutTotals();
+      const gross = gpGross(co.amount);
+      const pmList = activePaymentMethods();
+      const titles = ['Akun & Jumlah Robux', lane === 'gamepass' ? 'Persiapan Gamepass' : lane === 'login' ? 'Kredensial Aman' : 'Konfirmasi Username', 'Pembayaran', 'Invoice Digital'];
+
+      let body = '';
+
+      if (co.step === 1) {
+        body = `
+          <div class="card stack" style="border-color:var(--border-strong)">
+            <div class="between">
+              <span class="pill pill-accent">${esc(meta.title)}</span>
+              <div class="row">
+                ${['username', 'gamepass', 'login'].map(ln => `<button class="btn ${lane === ln ? 'btn-primary' : 'btn-ghost'} btn-xs" data-action="co-switch-lane" data-lane="${ln}">${esc(LANES[ln].short)}</button>`).join('')}
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label">
+                <span>Username Roblox *</span>
+                <span class="pill ${co.avatarReady ? 'pill-ok' : ''}" style="font-size:10px">${state.settings.robloxProxyUrl ? 'Live API' : 'Demo Preview'}</span>
+              </label>
+              <div class="u-input-wrap">
+                <div class="u-avatar-circle" id="co-ava-circle">
+                  ${co.avatarLoading ? '<div class="u-shimmer"></div>' : (co.avatarReady && co.username.trim().length >= 3 ? (co.avatarUrl ? `<img src="${esc(co.avatarUrl)}" alt="Avatar">` : robloxAvatarSvg(co.username, 44)) : I.user)}
+                </div>
+                <input id="co-username-inp" data-input="co-username" value="${esc(co.username)}" placeholder="Ketik @username Roblox..." autocomplete="off" />
+                ${co.avatarReady && co.username.trim().length >= 3 ? `<span class="u-check-dot">${I.check}</span>` : ''}
+              </div>
+              <div id="co-ava-meta" class="muted" style="font-size:11.5px">${co.avatarReady && co.username.trim().length >= 3 ? `Terdeteksi: <strong>${esc(co.displayName || co.username.replace('@',''))}</strong> (@${esc(co.username.replace('@',''))})` : 'Ketik minimal 3 karakter untuk menampilkan avatar Roblox.'}</div>
+            </div>
+
+            <div class="field">
+              <label class="label"><span>Pilih Nominal Robux</span><span class="mono t-accent">${rp(state.rates[lane])}/R$</span></label>
+              <div class="nom-grid">
+                ${state.settings.nominalPresets.map(n => `<button class="nom-tile ${co.amount === n ? 'active' : ''}" data-action="co-nom" data-val="${n}"><span class="nt-v">${num(n)} R$</span><span class="nt-p">${rp(n * state.rates[lane])}</span></button>`).join('')}
+              </div>
+            </div>
+
+            <div class="card-soft stack">
+              <div class="between">
+                <div><strong>Jumlah Kustom</strong><div class="muted" style="font-size:11px">50 – 5.000 R$ (kelipatan 5)</div></div>
+                <div class="stepper">
+                  <button data-action="co-step-amt" data-d="-50">-</button>
+                  <input type="number" min="50" max="5000" step="5" data-input="co-amt" value="${co.amount}" />
+                  <button data-action="co-step-amt" data-d="50">+</button>
+                </div>
+              </div>
+              <input type="range" class="range" min="50" max="5000" step="5" data-input="co-amt" value="${co.amount}" />
+            </div>
+          </div>
+
+          <div class="card-soft between">
+            <div class="row">${I.star}<strong>5.0/5</strong><span class="muted" style="font-size:12px">dari ${state.reviews.length} ulasan terverifikasi</span></div>
+            <button class="btn btn-ghost btn-xs" data-action="nav" data-route="reviews">Lihat</button>
+          </div>
+        `;
+      } else if (co.step === 2 && lane === 'gamepass') {
+        body = `
+          <div class="card stack" style="border-color:var(--accent)">
+            <div class="between"><span class="pill pill-accent">Wajib Set Harga Gamepass</span><button class="btn btn-secondary btn-xs" data-action="copy-str" data-v="${gross}">${I.copy} Salin ${gross} R$</button></div>
+            <div class="display t-accent mono" style="font-size:38px;font-weight:800;line-height:1">${gross} R$</div>
+            <p class="muted" style="font-size:12.5px">Roblox memotong 30%, jadi kamu tetap terima <strong>${num(co.amount)} Robux</strong> bersih.</p>
+          </div>
+          <div class="stack">${[0, 1, 2].map(i => renderWalkthroughCard(i)).join('')}</div>
+          <div class="row" style="justify-content:center">
+            <a class="btn btn-ghost btn-sm" href="https://create.roblox.com/" target="_blank" rel="noopener">Buka Creator Hub</a>
+            <button class="btn btn-secondary btn-sm" data-action="open-video">${I.play} Video Tutorial</button>
+          </div>
+          <div class="card stack">
+            <div class="between">
+              <strong>Verifikasi Gamepass</strong>
+              <button class="pill ${co.gpDemoFound ? 'pill-ok' : 'pill-err'}" data-action="toggle-gp-sim">Simulasi: ${co.gpDemoFound ? 'Ditemukan' : 'Tidak Ditemukan'}</button>
+            </div>
+            <input class="input" data-input="co-gpurl" value="${esc(co.gpUrl)}" placeholder="Link Gamepass Roblox (opsional)" />
+            <label class="row" style="font-size:12.5px;cursor:pointer"><input type="checkbox" data-change="co-gpconfirm" ${co.gpConfirm ? 'checked' : ''} /> Sudah buat gamepass seharga <strong>${gross} R$</strong>?</label>
+            <button class="btn btn-secondary btn-block" data-action="check-gp">${I.search} Cek gamepass</button>
+            ${co.gpVerified ? `<div class="pill pill-ok" style="align-self:flex-start">${I.check} Gamepass Terverifikasi (ID: ${esc(co.gpPassId)})</div>` : ''}
+          </div>
+        `;
+      } else if (co.step === 2 && lane === 'username') {
+        body = `
+          <div class="card stack" style="border-color:var(--ok)">
+            <span class="pill pill-ok" style="align-self:flex-start">${I.shield} Jalur Terisolasi: Via Username</span>
+            <div class="row" style="gap:12px">
+              <div class="u-avatar-circle" style="width:54px;height:54px">${co.avatarUrl ? `<img src="${esc(co.avatarUrl)}">` : robloxAvatarSvg(co.username, 54)}</div>
+              <div>
+                <h3>@${esc(co.username.replace('@', '') || 'Player')}</h3>
+                <p class="muted" style="font-size:12px">${num(co.amount)} Robux • Tanpa password • Estimasi ±1–5 menit</p>
+              </div>
+            </div>
+            <p class="muted" style="font-size:12px">Tidak ada pajak 30% dan tidak ada pending 5 hari untuk jalur Via Username.</p>
+            <div class="field"><label class="label">Nomor WhatsApp (opsional untuk notifikasi)</label><input class="input" data-input="co-wa" value="${esc(co.whatsapp)}" placeholder="0812xxxxxxxx" /></div>
+            <div class="field"><label class="label">Catatan Pesanan (opsional)</label><input class="input" data-input="co-note" value="${esc(co.note)}" placeholder="Catatan tambahan..." /></div>
+          </div>
+        `;
+      } else if (co.step === 2 && lane === 'login') {
+        body = `
+          <div class="card stack" style="border-color:var(--info)">
+            <span class="pill pill-info" style="align-self:flex-start">${I.shield} Auto-Mask &amp; Self-Destruct Aktif</span>
+            <p class="muted" style="font-size:12px">Password &amp; backup code disensor di Admin, hanya bisa di-reveal 1x (tercatat di Audit Log), dan dihapus permanen saat pesanan Selesai.</p>
+            <div class="field"><label class="label">Password Roblox *</label><input class="input" type="password" data-input="co-pass" value="${esc(co.password)}" placeholder="Masukkan password..." /></div>
+            <div class="field"><label class="label">5 Backup Codes *</label><textarea class="textarea" data-input="co-codes" placeholder="Kode 1, Kode 2, ...">${esc(co.backupCodes)}</textarea></div>
+            <div class="field"><label class="label">Nomor WhatsApp</label><input class="input" data-input="co-wa" value="${esc(co.whatsapp)}" placeholder="0812xxxxxxxx" /></div>
+            <label class="row" style="font-size:12.5px;cursor:pointer"><input type="checkbox" data-change="co-lconsent" ${co.loginConsent ? 'checked' : ''} /> Saya menyetujui proses login aman bergaransi 100%.</label>
+          </div>
+        `;
+      } else if (co.step === 3) {
+        const mm = Math.floor(co.timerSec / 60), ss = String(co.timerSec % 60).padStart(2, '0');
+        const selPm = tot.pm;
+        body = `
+          <div class="card stack">
+            <div class="between"><h3>Pilih Metode Pembayaran</h3><span class="mono muted" style="font-size:12px">Sisa ${mm}:${ss}</span></div>
+            <div class="grid g2">
+              ${pmList.map(pm => `
+                <button class="pm-card ${selPm && selPm.id === pm.id ? 'active' : ''}" data-action="co-pm" data-id="${pm.id}">
+                  <div>
+                    <strong style="font-size:13px">${esc(pm.name)}</strong>
+                    <div class="muted" style="font-size:11px">${esc((PM_TYPES.find(t => t.id === pm.type) || {}).label || pm.type)}${pm.fee ? ` • +${rp(pm.fee)}` : ' • Gratis admin'}</div>
+                  </div>
+                  ${selPm && selPm.id === pm.id ? `<span class="t-accent">${I.check}</span>` : ''}
+                </button>
+              `).join('')}
+            </div>
+
+            ${selPm ? `
+              <div class="card-soft stack" style="border-color:var(--accent)">
+                <div class="between"><strong>${esc(selPm.name)}</strong><span class="pill pill-accent">${esc((PM_TYPES.find(t => t.id === selPm.type) || {}).label || selPm.type)}</span></div>
+                ${selPm.type === 'qris' ? `
+                  <div style="text-align:center" class="stack">
+                    ${selPm.image ? `<img src="${selPm.image}" alt="QRIS" style="width:210px;margin:0 auto;border-radius:12px;background:#FFF;padding:6px">` : `
+                      <div style="width:180px;height:180px;margin:0 auto;background:#FFF;border-radius:12px;display:grid;place-items:center">
+                        <svg viewBox="0 0 120 120" width="150" height="150"><rect width="120" height="120" fill="#fff"/>
+                        <rect x="8" y="8" width="32" height="32" fill="#000"/><rect x="14" y="14" width="20" height="20" fill="#fff"/><rect x="19" y="19" width="10" height="10" fill="#000"/>
+                        <rect x="80" y="8" width="32" height="32" fill="#000"/><rect x="86" y="14" width="20" height="20" fill="#fff"/><rect x="91" y="19" width="10" height="10" fill="#000"/>
+                        <rect x="8" y="80" width="32" height="32" fill="#000"/><rect x="14" y="86" width="20" height="20" fill="#fff"/><rect x="19" y="91" width="10" height="10" fill="#000"/>
+                        <rect x="48" y="48" width="24" height="24" fill="#D4AF37"/><rect x="54" y="54" width="12" height="12" fill="#000"/></svg>
+                      </div>
+                    `}
+                    <div class="muted mono" style="font-size:11px">NMID: ${esc(selPm.number)}</div>
+                    <div class="row" style="justify-content:center">
+                      <button class="btn btn-secondary btn-xs" data-action="copy-str" data-v="${esc(selPm.number)}">${I.copy} Salin NMID</button>
+                      <button class="btn btn-ghost btn-xs" data-action="adm-jump" data-tab="payments">${I.upload} Upload / Ganti QRIS</button>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="between">
+                    <div>
+                      <div class="muted" style="font-size:11px">a.n. ${esc(selPm.holder)}</div>
+                      <div class="mono" style="font-size:19px;font-weight:700">${esc(selPm.number)}</div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" data-action="copy-str" data-v="${esc(selPm.number)}">${I.copy} Salin</button>
+                  </div>
+                `}
+                <p class="muted" style="font-size:12px">${esc(selPm.instructions)}</p>
+              </div>
+            ` : `<p class="t-err">Belum ada metode pembayaran aktif. Aktifkan di Admin Panel.</p>`}
+          </div>
+
+          <div class="card stack">
+            <div class="row">
+              <input class="input" style="flex:1" data-input="co-voucher" value="${esc(co.voucherCode)}" placeholder="Kode Voucher (OMG10 / NEWUSER / FLASH50)" />
+              <button class="btn btn-secondary" data-action="apply-voucher">Pakai</button>
+            </div>
+            <div class="stack" style="gap:6px;font-size:13px;border-top:1px solid var(--border);padding-top:10px">
+              <div class="between"><span class="muted">Subtotal (${num(co.amount)} R$)</span><span class="mono">${rp(tot.subtotal)}</span></div>
+              ${tot.vipDiscount > 0 ? `<div class="between t-ok"><span>Diskon VIP (${esc(tot.tier.name)})</span><span class="mono">-${rp(tot.vipDiscount)}</span></div>` : ''}
+              ${tot.voucherDiscount > 0 ? `<div class="between t-ok"><span>Voucher ${esc(co.appliedVoucher.code)}</span><span class="mono">-${rp(tot.voucherDiscount)}</span></div>` : ''}
+              ${tot.fee > 0 ? `<div class="between"><span class="muted">Biaya Admin (${esc(selPm.name)})</span><span class="mono">+${rp(tot.fee)}</span></div>` : ''}
+              <div class="between" style="font-size:16px"><strong>Total Bayar</strong><strong class="mono t-accent">${rp(tot.total)}</strong></div>
+            </div>
+            <label class="file-drop">
+              ${I.upload}
+              <strong style="font-size:12.5px">Upload Bukti Transfer (Opsional Demo)</strong>
+              <span class="muted" style="font-size:11px">Otomatis dikompres via canvas</span>
+              <input type="file" accept="image/*" class="hidden" data-change="upload-proof" />
+            </label>
+            ${co.proof ? `<div class="row"><img src="${co.proof}" style="width:96px;border-radius:10px;border:1px solid var(--border)"><button class="btn btn-danger btn-xs" data-action="clear-proof">Hapus Bukti</button></div>` : ''}
+            <div class="grid g2">
+              <button class="btn btn-secondary" data-action="place-order" data-demo="0">Konfirmasi &amp; Buat Pesanan</button>
+              <button class="btn btn-primary" data-action="place-order" data-demo="1">Simulasi Sudah Bayar (Demo)</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const ord = state.orders.find(o => o.id === co.lastOrderId) || state.orders[0];
+        const waNum = (state.settings.whatsapp || '').replace(/\D/g, '');
+        const waText = encodeURIComponent(`${state.settings.waGreeting}\nInvoice: ${ord.id}\nJalur: ${LANES[ord.lane].short}\nUsername: @${ord.username}\nNominal: ${ord.amount} R$\nBayar: ${ord.paymentMethod.name}\nTotal: ${rp(ord.total)}`);
+        body = `
+          <div class="card stack" style="text-align:center;align-items:center;border-color:var(--ok)">
+            <svg width="62" height="62" viewBox="0 0 64 64">
+              <circle class="chk-circle" cx="32" cy="32" r="28" fill="none" stroke="var(--ok)" stroke-width="4"/>
+              <path class="chk-mark" d="M20 33l8 8 16-17" fill="none" stroke="var(--ok)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h2>Pesanan Berhasil Dibuat!</h2>
+            <div class="mono t-accent" style="font-size:16px;font-weight:700">${esc(ord.id)}</div>
+            <span class="pill pill-ok">${esc(ord.status)}</span>
+          </div>
+          <div class="card stack">
+            <div class="between"><span>Jalur</span><strong>${esc(LANES[ord.lane].short)}</strong></div>
+            <div class="between"><span>Username</span><strong class="mono">@${esc(ord.username)}</strong></div>
+            <div class="between"><span>Nominal</span><strong class="mono">${num(ord.amount)} R$${ord.lane === 'gamepass' ? ` (Pass ${ord.grossPrice} R$)` : ''}</strong></div>
+            <div class="between"><span>Metode Bayar</span><strong>${esc(ord.paymentMethod.name)} (${esc(ord.paymentMethod.number)})</strong></div>
+            <div class="between"><span>Total</span><strong class="mono t-accent" style="font-size:16px">${rp(ord.total)}</strong></div>
+            ${ord.lane === 'gamepass' ? `<div class="pill pill-warn" style="align-self:flex-start">${I.clock} Pending Roblox ±5 hari sejak pesanan diproses</div>` : ''}
+            <div class="grid g2 no-print">
+              <a class="btn btn-primary" href="https://wa.me/${waNum}?text=${waText}" target="_blank" rel="noopener">${I.chat} Kirim Bukti ke WA</a>
+              <button class="btn btn-secondary" onclick="window.print()">${I.download} Cetak Invoice</button>
+              <button class="btn btn-ghost" data-action="nav" data-route="track">Lacak Pesanan</button>
+              <button class="btn btn-ghost" data-action="nav" data-route="home">Order Baru</button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="wrap stack" style="padding-top:12px;padding-bottom:92px">
+          <div class="card" style="padding:12px 14px">
+            <div class="between">
+              <button class="row" data-action="co-back" style="font-weight:700">${I.back}<div><div class="muted mono" style="font-size:10px">LANGKAH ${co.step} DARI 4</div><div style="font-size:15px">${esc(titles[co.step - 1])}</div></div></button>
+              <span class="pill pill-accent">${esc(meta.short)}</span>
+            </div>
+            <div class="co-prog"><div style="width:${co.step * 25}%"></div></div>
+          </div>
+          ${body}
+        </div>
+        ${co.step < 4 ? `
+          <div class="co-sticky-bar">
+            <div class="wrap between">
+              <div><div class="muted" style="font-size:11px">${num(co.amount)} R$ • ${esc(meta.short)}</div><strong class="mono" style="font-size:16px">${rp(tot.total)}</strong></div>
+              <button class="btn btn-primary" data-action="${co.step === 3 ? 'place-order' : 'co-next'}" data-demo="0">${co.step === 3 ? 'Buat Pesanan' : 'Lanjut'} ${I.arrowR}</button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    /* =====================================================================
+       8. PRICE LIST & COMPARATOR, TRACKING, REVIEWS, LOUNGE, PROFILE
+       ===================================================================== */
+    function renderPriceList() {
+      const b = Math.max(10000, Number(ui.budgetInput) || 50000);
+      const disc = 1 - (userTier().discount / 100);
+      const calcNet = ln => Math.floor(b / (state.rates[ln] * disc));
+      return `
+        <div class="wrap stack" style="padding-top:16px">
+          <div class="between"><h1>Price List &amp; Komparator</h1><button class="btn btn-secondary btn-sm" data-action="copy-pricelist">${I.copy} Salin Teks WA</button></div>
+          <div class="card stack">
+            <strong>Smart Budget Comparator</strong>
+            <input class="input mono" type="number" data-input="budget" value="${b}" placeholder="Budget (Rp)" />
+            <div class="grid g3">
+              ${['username', 'gamepass', 'login'].map(ln => `<div class="card-soft stack"><span class="pill">${esc(LANES[ln].short)}</span><div class="display t-accent mono" style="font-size:24px;font-weight:800">${num(calcNet(ln))} R$</div><div class="muted" style="font-size:11px">${esc(LANES[ln].eta)}</div><button class="btn btn-primary btn-xs" data-action="go-buy" data-lane="${ln}" data-amt="${Math.max(50, Math.min(5000, calcNet(ln)))}">Beli</button></div>`).join('')}
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Nominal</th><th>Via Username</th><th>Via Gamepass</th><th>Via Login</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${state.settings.nominalPresets.map(n => `<tr>
+                  <td class="mono"><strong>${num(n)} R$</strong></td>
+                  <td class="mono">${rp(n * state.rates.username * disc)}</td>
+                  <td class="mono t-accent">${rp(n * state.rates.gamepass * disc)}</td>
+                  <td class="mono">${rp(n * state.rates.login * disc)}</td>
+                  <td><button class="btn btn-primary btn-xs" data-action="go-buy" data-lane="gamepass" data-amt="${n}">Order</button></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTrack() {
+      const q = ui.trackQuery.trim().toLowerCase();
+      const list = state.orders.filter(o => !q || o.id.toLowerCase().includes(q) || o.username.toLowerCase().includes(q));
+      return `
+        <div class="wrap stack" style="padding-top:16px">
+          <h1>Cek Pesanan</h1>
+          <input class="input" data-input="track-q" value="${esc(ui.trackQuery)}" placeholder="Cari Invoice ID (OMG-...) atau @username" />
+          ${list.map(o => `<div class="card stack">
+            <div class="between"><strong class="mono">${esc(o.id)}</strong><span class="pill ${o.status === 'Selesai' ? 'pill-ok' : o.status === 'Dibatalkan' ? 'pill-err' : 'pill-accent'}">${esc(o.status)}</span></div>
+            <div class="between" style="font-size:13px"><span>@${esc(o.username)} • ${esc(LANES[o.lane].short)}</span><strong class="mono">${num(o.amount)} R$ • ${rp(o.total)}</strong></div>
+            ${o.lane === 'gamepass' ? `<span class="pill pill-warn" style="align-self:flex-start">${I.clock} Pending Roblox ±5 hari</span>` : ''}
+            ${o.lane === 'login' ? `<span class="pill ${o.credWiped ? 'pill-ok' : 'pill-info'}" style="align-self:flex-start">${I.shield} ${o.credWiped ? 'Kredensial terhapus permanen (Self-Destruct)' : 'Kredensial ter-masking aman'}</span>` : ''}
+          </div>`).join('') || `<p class="muted">Tidak ada pesanan ditemukan.</p>`}
+        </div>
+      `;
+    }
+
+    function renderReviews() {
+      const avg = (state.reviews.reduce((a, r) => a + r.stars, 0) / Math.max(1, state.reviews.length)).toFixed(1);
+      let list = state.reviews;
+      if (ui.revFilter === '5') list = list.filter(r => r.stars === 5);
+      else if (['username', 'gamepass', 'login'].includes(ui.revFilter)) list = list.filter(r => r.lane === ui.revFilter);
+      else if (ui.revFilter === 'photo') list = list.filter(r => r.photo);
+      return `
+        <div class="wrap stack" style="padding-top:16px">
+          <div class="between"><h1>Rating &amp; Ulasan</h1><span class="pill pill-accent">${I.star} ${avg} / 5.0</span></div>
+          <div class="tabs">
+            ${[['all','Semua'],['5','5 Bintang'],['username','Username'],['gamepass','Gamepass'],['login','Login'],['photo','Dengan Foto']].map(([k,l]) => `<button class="tab-btn ${ui.revFilter === k ? 'active' : ''}" data-action="rev-f" data-v="${k}">${l}</button>`).join('')}
+          </div>
+          <div class="card stack">
+            <strong>Tulis Ulasan</strong>
+            <div class="grid g2">
+              <select class="select" id="rev-lane"><option value="username">Via Username</option><option value="gamepass">Via Gamepass</option><option value="login">Via Login</option></select>
+              <select class="select" id="rev-stars"><option value="5">5 Bintang</option><option value="4">4 Bintang</option><option value="3">3 Bintang</option></select>
+            </div>
+            <textarea class="textarea" id="rev-text" placeholder="Ceritakan pengalaman belanjamu di OMG STORE..."></textarea>
+            <button class="btn btn-primary btn-sm" style="align-self:flex-start" data-action="add-review">Kirim Ulasan</button>
+          </div>
+          <div class="grid g2">
+            ${list.map(r => `<div class="card stack">
+              <div class="between"><strong>${esc(r.user)} <span class="pill pill-accent" style="font-size:10px">${esc(r.vip)}</span></strong><span class="pill pill-ok" style="font-size:10px">Terverifikasi</span></div>
+              <div class="row" style="color:var(--accent);gap:2px">${I.star.repeat(r.stars)}</div>
+              <p style="font-size:13px">${esc(r.text)}</p>
+              ${r.reply ? `<div class="card-soft" style="font-size:12px"><strong>Admin:</strong> ${esc(r.reply)}</div>` : ''}
+              <div class="between muted" style="font-size:11px"><span>${esc(LANES[r.lane]?.short || r.lane)} • ${esc(r.date)}</span><button class="pill" data-action="rev-vote" data-id="${r.id}">Membantu (${r.helpful})</button></div>
+            </div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLounge() {
+      const msgs = state.messages.filter(m => m.ch === ui.loungeCh);
+      return `
+        <div class="wrap stack" style="padding-top:16px">
+          <div class="between"><h1>Member Lounge</h1><span class="pill pill-ok"><span class="live-dot"></span> Slowmode ${state.settings.slowmodeSec}d</span></div>
+          <div class="tabs">
+            ${['umum','promo','testimoni'].map(c => `<button class="tab-btn ${ui.loungeCh === c ? 'active' : ''}" data-action="ch-set" data-ch="${c}">#${c}</button>`).join('')}
+          </div>
+          <div class="chat-log">
+            ${msgs.map(m => `<div class="chat-item ${m.pinned ? 'adm' : ''}">
+              <div class="between"><strong style="font-size:12px">${esc(m.user)} <span class="pill pill-accent" style="font-size:9px">${esc(m.role)}</span></strong><span class="mono muted" style="font-size:10px">${esc(m.time)}</span></div>
+              <p style="font-size:13px;margin-top:4px">${esc(m.text)}</p>
+              <div class="row" style="margin-top:6px">
+                <button class="pill" data-action="msg-like" data-id="${m.id}">Suka (${m.likes})</button>
+                ${m.orderId ? `<span class="pill pill-ok">${esc(m.orderId)}</span>` : ''}
+              </div>
+            </div>`).join('') || `<p class="muted" style="text-align:center;padding:24px">Belum ada pesan.</p>`}
+          </div>
+          <div class="row">
+            <input class="input" id="lounge-inp" style="flex:1" placeholder="Tulis pesan di #${ui.loungeCh}..." />
+            <button class="btn btn-primary" data-action="msg-send">${I.send} Kirim</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfile() {
+      const u = currentUser();
+      if (!u) {
+        return `<div class="wrap" style="max-width:440px;padding-top:32px"><div class="card stack">
+          <h2>Masuk Akun Member</h2>
+          <p class="muted" style="font-size:12px">Pilih akun demo atau masuk untuk menikmati diskon VIP &amp; 12 Banner mewah.</p>
+          ${state.users.map(x => `<button class="btn btn-secondary btn-block" data-action="login-as" data-id="${x.id}">${esc(x.name)} (${esc(userTier(x).name)})</button>`).join('')}
+        </div></div>`;
+      }
+      const tier = userTier(u);
+      return `
+        <div class="wrap stack" style="padding-top:16px">
+          <div class="card stack">
+            <div class="vip-ban ${esc(u.banner)}">
+              ${u.customBanner ? `<img src="${u.customBanner}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : ''}
+              <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);display:flex;align-items:flex-end;padding:12px">
+                <div class="row">
+                  <div class="u-avatar-circle" style="width:52px;height:52px">${u.avatar ? `<img src="${u.avatar}">` : robloxAvatarSvg(u.roblox, 52)}</div>
+                  <div><strong style="font-size:16px;color:#FFF">${esc(u.name)}</strong><div class="pill pill-accent" style="font-size:10px">${I.crown} ${esc(tier.name)} (-${tier.discount}%)</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="between"><span class="muted">Total Belanja</span><strong class="mono t-accent">${rp(u.spent)}</strong></div>
+            <div class="grid g2">
+              <label class="file-drop">${I.upload}<span style="font-size:12px">Upload Foto Profil</span><input type="file" accept="image/*" class="hidden" data-change="upload-avatar"></label>
+              <label class="file-drop">${I.upload}<span style="font-size:12px">Upload Banner Custom</span><input type="file" accept="image/*" class="hidden" data-change="upload-ubanner"></label>
+            </div>
+            <div class="row">${VIP_TIERS.slice(1).map(t => `<button class="btn ${u.role === t.id ? 'btn-primary' : 'btn-ghost'} btn-xs" data-action="switch-role" data-role="${t.id}">${t.name}</button>`).join('')}</div>
+          </div>
+          <div class="card stack">
+            <h3>12 Luxury VIP Banners</h3>
+            <div class="grid g3">
+              ${BANNERS.map(b => `<button class="card-soft stack" style="text-align:left;border-color:${u.banner === b.id ? 'var(--accent)' : 'var(--border)'}" data-action="pick-banner" data-id="${b.id}">
+                <div class="vip-ban ${b.id}" style="height:48px"></div>
+                <div class="between"><strong style="font-size:12px">${b.name}</strong><span class="pill" style="font-size:9px">${b.minTier}</span></div>
+              </button>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       9. CONSOLIDATED 7-MODULE ADMIN CONSOLE (Default PIN: admin123)
+       ===================================================================== */
+    function openPaymentFormModal(pmId) {
+      const existing = pmId ? state.paymentMethods.find(p => p.id === pmId) : null;
+      const p = existing || { id: '', type: 'ewallet', name: '', number: '', holder: state.settings.storeName, fee: 0, instructions: '', image: '', active: true };
+      openModal(`
+        <div class="between" style="margin-bottom:12px"><h3>${existing ? 'Edit Metode Pembayaran' : 'Tambah Metode Pembayaran'}</h3><button class="icon-btn" data-action="close-modal">${I.x}</button></div>
+        <form id="pm-form" class="stack">
+          <div class="grid g2">
+            <div class="field"><label class="label">Tipe</label><select class="select" name="type">${PM_TYPES.map(t => `<option value="${t.id}" ${p.type === t.id ? 'selected' : ''}>${t.label}</option>`).join('')}</select></div>
+            <div class="field"><label class="label">Nama Metode *</label><input class="input" name="name" value="${esc(p.name)}" placeholder="DANA / BCA / Pulsa Telkomsel" required /></div>
+          </div>
+          <div class="grid g2">
+            <div class="field"><label class="label">No. Rekening / Telpon / NMID *</label><input class="input mono" name="number" value="${esc(p.number)}" placeholder="0812xxxxxxxx" required /></div>
+            <div class="field"><label class="label">Atas Nama / Merchant</label><input class="input" name="holder" value="${esc(p.holder)}" placeholder="OMG STORE" /></div>
+          </div>
+          <div class="field"><label class="label">Biaya Admin (Rp)</label><input class="input mono" type="number" name="fee" value="${p.fee || 0}" /></div>
+          <div class="field"><label class="label">Instruksi Pembayaran</label><textarea class="textarea" name="instructions" placeholder="Petunjuk transfer...">${esc(p.instructions)}</textarea></div>
+          <div class="field">
+            <label class="label">Gambar QRIS / Logo Pembayaran</label>
+            <input type="file" accept="image/*" class="input" id="pm-file-inp" />
+            <input type="hidden" name="image" id="pm-img-data" value="${esc(p.image || '')}" />
+            <div id="pm-img-prev">${p.image ? `<img src="${p.image}" style="width:130px;border-radius:10px;background:#FFF;padding:4px;margin-top:6px">` : ''}</div>
+          </div>
+          <input type="hidden" name="id" value="${esc(p.id)}" />
+          <div class="row" style="justify-content:flex-end">
+            <button type="button" class="btn btn-ghost" data-action="close-modal">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Metode</button>
+          </div>
+        </form>
+      `);
+      const fi = document.getElementById('pm-file-inp');
+      if (fi) fi.onchange = () => {
+        if (!fi.files[0]) return;
+        compressImg(fi.files[0], 640, 0.92, true, url => {
+          document.getElementById('pm-img-data').value = url;
+          document.getElementById('pm-img-prev').innerHTML = `<img src="${url}" style="width:130px;border-radius:10px;background:#FFF;padding:4px;margin-top:6px">`;
+        });
+      };
+    }
+
+    function renderAdmin() {
+      if (!state.adminUnlocked) {
+        return `<div class="wrap" style="max-width:400px;padding-top:44px">
+          <div class="card stack">
+            <h2>Admin Console</h2>
+            <p class="muted" style="font-size:12px">PIN default: <strong class="mono">${esc(state.settings.adminPin)}</strong></p>
+            <input class="input" type="password" id="adm-pin-inp" placeholder="Masukkan PIN Admin" />
+            <button class="btn btn-primary btn-block" data-action="adm-unlock">Masuk Admin</button>
+          </div>
+        </div>`;
+      }
+      const tab = state.adminTab;
+      const mods = [
+        ['dash', 'Dashboard'],
+        ['orders', 'Pesanan'],
+        ['payments', 'Pembayaran & QRIS'],
+        ['prices', 'Harga & Promo'],
+        ['media', 'Hero, Media & Tema'],
+        ['community', 'Rating, Member & Chat'],
+        ['online', 'Siap Online & Backup']
+      ];
+      let content = '';
+
+      if (tab === 'dash') {
+        const rev = state.orders.reduce((s, o) => s + (o.total || 0), 0);
+        const totalR = state.orders.reduce((s, o) => s + (o.amount || 0), 0);
+        const activeQ = state.orders.filter(o => o.status !== 'Selesai' && o.status !== 'Dibatalkan').length;
+        content = `
+          <div class="grid g4">
+            <div class="card"><div class="muted" style="font-size:11px">Total Omzet</div><div class="display t-accent mono" style="font-size:20px;font-weight:800">${rp(rev)}</div></div>
+            <div class="card"><div class="muted" style="font-size:11px">Total Order</div><div class="display mono" style="font-size:20px;font-weight:800">${state.orders.length}</div></div>
+            <div class="card"><div class="muted" style="font-size:11px">Antrian Aktif</div><div class="display mono" style="font-size:20px;font-weight:800">${activeQ}</div></div>
+            <div class="card"><div class="muted" style="font-size:11px">Robux Terkirim</div><div class="display mono" style="font-size:20px;font-weight:800">${num(totalR)}</div></div>
+          </div>
+          <div class="card stack">
+            <div class="between"><strong>Status Toko</strong>
+              <div class="row">${['OPEN','ISTIRAHAT','PRE-ORDER'].map(st => `<button class="btn ${state.settings.storeStatus === st ? 'btn-primary' : 'btn-ghost'} btn-xs" data-action="set-store-status" data-v="${st}">${st}</button>`).join('')}</div>
+            </div>
+            <svg viewBox="0 0 600 130" style="width:100%;height:130px">
+              <polyline fill="none" stroke="var(--accent)" stroke-width="3" points="20,105 110,82 200,90 290,54 380,62 470,32 580,22"/>
+              <g fill="var(--accent)"><circle cx="20" cy="105" r="4"/><circle cx="110" cy="82" r="4"/><circle cx="200" cy="90" r="4"/><circle cx="290" cy="54" r="4"/><circle cx="380" cy="62" r="4"/><circle cx="470" cy="32" r="4"/><circle cx="580" cy="22" r="4"/></g>
+            </svg>
+          </div>
+        `;
+      } else if (tab === 'payments') {
+        content = `
+          <div class="card stack" style="border-color:var(--accent)">
+            <h3>Identitas &amp; WhatsApp CS / Admin</h3>
+            <div class="grid g2">
+              <div class="field"><label class="label">Nama Toko</label><input class="input" data-input="set-storeName" value="${esc(state.settings.storeName)}" /></div>
+              <div class="field"><label class="label">Nomor WhatsApp Admin</label><input class="input mono" data-input="set-whatsapp" value="${esc(state.settings.whatsapp)}" placeholder="62812xxxxxxxx" /></div>
+            </div>
+            <div class="field"><label class="label">Pesan Pembuka WhatsApp</label><input class="input" data-input="set-waGreeting" value="${esc(state.settings.waGreeting)}" /></div>
+          </div>
+
+          <div class="card stack">
+            <div class="between">
+              <div><h3>Daftar Metode Pembayaran (${state.paymentMethods.length})</h3><p class="muted" style="font-size:12px">Edit nomor DANA, GoPay, Rekening Bank, Pulsa, atau Upload QRIS di sini.</p></div>
+              <button class="btn btn-primary btn-sm" data-action="pm-add">${I.plus} Tambah Metode</button>
+            </div>
+            <div class="stack">
+              ${state.paymentMethods.map((pm, idx) => `
+                <div class="card-soft between" style="flex-wrap:wrap">
+                  <div class="row" style="gap:10px">
+                    ${pm.image ? `<img src="${pm.image}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;background:#FFF">` : `<div style="width:42px;height:42px;border-radius:8px;background:var(--bg-elev);display:grid;place-items:center;font-weight:800;font-size:11px">${esc(pm.type.toUpperCase().slice(0,4))}</div>`}
+                    <div>
+                      <strong>${esc(pm.name)} ${pm.active ? `<span class="pill pill-ok" style="font-size:9px">Aktif</span>` : `<span class="pill pill-err" style="font-size:9px">Nonaktif</span>`}</strong>
+                      <div class="mono muted" style="font-size:12px">${esc(pm.number)} • a.n. ${esc(pm.holder)}${pm.fee ? ` • Fee ${rp(pm.fee)}` : ''}</div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <button class="btn btn-ghost btn-xs" data-action="pm-move" data-idx="${idx}" data-d="-1">↑</button>
+                    <button class="btn btn-ghost btn-xs" data-action="pm-move" data-idx="${idx}" data-d="1">↓</button>
+                    <button class="btn btn-secondary btn-xs" data-action="pm-toggle" data-id="${pm.id}">${pm.active ? 'Matikan' : 'Aktifkan'}</button>
+                    <button class="btn btn-primary btn-xs" data-action="pm-edit" data-id="${pm.id}">${I.edit} Edit</button>
+                    <button class="btn btn-danger btn-xs" data-action="pm-del" data-id="${pm.id}">${I.trash}</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'media') {
+        const s = state.settings;
+        content = `
+          <div class="card stack" style="border-color:var(--accent)">
+            <h3>Upload Gambar Hero Banner</h3>
+            <div class="hero-box" style="min-height:160px">
+              ${s.heroImage ? `<img class="hero-img" src="${s.heroImage}">` : defaultHeroSvg()}
+              <div class="hero-scrim"></div>
+              <div class="hero-content"><strong style="font-size:18px">${esc(s.heroTitle)}</strong></div>
+            </div>
+            <div class="row">
+              <label class="btn btn-primary btn-sm">${I.upload} Upload Hero Banner<input type="file" accept="image/*" class="hidden" data-change="upload-hero"></label>
+              ${s.heroImage ? `<button class="btn btn-danger btn-sm" data-action="reset-hero">Reset Default</button>` : ''}
+            </div>
+            <div class="grid g2">
+              <div class="field"><label class="label">Badge Promo Hero</label><input class="input" data-input="set-heroBadge" value="${esc(s.heroBadge)}" /></div>
+              <div class="field"><label class="label">Headline Hero</label><input class="input" data-input="set-heroTitle" value="${esc(s.heroTitle)}" /></div>
+            </div>
+            <div class="field"><label class="label">Subheadline Hero</label><textarea class="textarea" data-input="set-heroSubtitle">${esc(s.heroSubtitle)}</textarea></div>
+          </div>
+
+          <div class="card stack">
+            <h3>Logo Toko &amp; Tema</h3>
+            <div class="row">
+              <label class="btn btn-secondary btn-sm">${I.upload} Upload Logo Toko<input type="file" accept="image/*" class="hidden" data-change="upload-logo"></label>
+              ${s.logoImage ? `<button class="btn btn-ghost btn-sm" data-action="reset-logo">Hapus Logo</button>` : ''}
+            </div>
+            <div class="row">${THEMES.map(t => `<button class="btn ${s.theme === t.id ? 'btn-primary' : 'btn-secondary'} btn-xs" data-action="set-theme" data-theme="${t.id}">${t.name}</button>`).join('')}</div>
+            <div class="row">${LAYOUTS.map(l => `<button class="btn ${s.homeLayout === l.id ? 'btn-primary' : 'btn-secondary'} btn-xs" data-action="set-layout" data-layout="${l.id}">${l.name}</button>`).join('')}</div>
+          </div>
+
+          <div class="card stack">
+            <h3>Video Tutorial Gamepass</h3>
+            <select class="select" data-change="set-videoMode">
+              <option value="builtin" ${s.videoMode === 'builtin' ? 'selected' : ''}>Animasi Interaktif Bawaan</option>
+              <option value="youtube" ${s.videoMode === 'youtube' ? 'selected' : ''}>YouTube Embed URL</option>
+              <option value="upload" ${s.videoMode === 'upload' ? 'selected' : ''}>Upload MP4/WebM Lokal</option>
+            </select>
+            <input class="input" data-input="set-youtubeUrl" value="${esc(s.youtubeUrl)}" placeholder="https://www.youtube.com/embed/..." />
+          </div>
+        `;
+      } else if (tab === 'orders') {
+        content = `
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Invoice</th><th>Jalur</th><th>User</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody>
+                ${state.orders.map(o => `<tr>
+                  <td class="mono">${esc(o.id)}</td>
+                  <td>${esc(LANES[o.lane].short)}</td>
+                  <td>@${esc(o.username)}</td>
+                  <td class="mono">${rp(o.total)}</td>
+                  <td><span class="pill">${esc(o.status)}</span></td>
+                  <td class="row">
+                    <button class="btn btn-ok btn-xs" data-action="ord-status" data-id="${o.id}" data-s="Selesai">Selesai</button>
+                    <button class="btn btn-secondary btn-xs" data-action="ord-status" data-id="${o.id}" data-s="Diproses">Proses</button>
+                    ${o.lane === 'login' && o.credentials && !o.credWiped ? `<button class="btn btn-danger btn-xs" data-action="ord-reveal" data-id="${o.id}">${I.eye} Reveal</button>` : ''}
+                  </td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (tab === 'prices') {
+        content = `
+          <div class="card stack">
+            <h3>Rate per 1 Robux (Rp) &amp; Stok</h3>
+            <div class="grid g3">
+              ${['username','gamepass','login'].map(ln => `<div class="card-soft stack">
+                <strong>${esc(LANES[ln].short)}</strong>
+                <div class="field"><label class="label">Harga / R$</label><input type="number" class="input mono" data-input="rate-${ln}" value="${state.rates[ln]}" /></div>
+                <div class="field"><label class="label">Stok (R$)</label><input type="number" class="input mono" data-input="stock-${ln}" value="${state.stock[ln]}" /></div>
+              </div>`).join('')}
+            </div>
+          </div>
+          <div class="card stack">
+            <h3>Voucher Aktif</h3>
+            ${state.vouchers.map(v => `<div class="card-soft between"><div><strong class="mono">${esc(v.code)}</strong> <span class="muted">(${v.type === 'percent' ? v.value + '%' : rp(v.value)})</span></div><button class="btn btn-danger btn-xs" data-action="v-del" data-id="${v.id}">${I.trash}</button></div>`).join('')}
+          </div>
+        `;
+      } else if (tab === 'community') {
+        content = `
+          <div class="card stack"><h3>Member &amp; VIP (${state.users.length})</h3>
+            ${state.users.map(u => `<div class="card-soft between"><span><strong>${esc(u.name)}</strong> (@${esc(u.roblox)}) • ${rp(u.spent)}</span><span class="pill pill-accent">${esc(userTier(u).name)}</span></div>`).join('')}
+          </div>
+          <div class="card stack"><h3>Moderasi Ulasan (${state.reviews.length})</h3>
+            ${state.reviews.map(r => `<div class="card-soft between"><div><strong>${esc(r.user)} (${r.stars}★)</strong><div class="muted" style="font-size:12px">${esc(r.text)}</div></div><button class="btn btn-danger btn-xs" data-action="rev-del" data-id="${r.id}">${I.trash}</button></div>`).join('')}
+          </div>
+        `;
+      } else {
+        content = `
+          <div class="card stack">
+            <h3>Roblox Proxy URL (Avatar &amp; Gamepass Asli)</h3>
+            <p class="muted" style="font-size:12px">Tempel URL Cloudflare Worker / Vercel Function agar avatar asli Roblox langsung tampil saat user ketik @username.</p>
+            <input class="input mono" data-input="set-robloxProxyUrl" value="${esc(state.settings.robloxProxyUrl)}" placeholder="https://roblox-proxy.kamu.workers.dev" />
+          </div>
+          <div class="card stack">
+            <h3>Keamanan &amp; Backup Data</h3>
+            <div class="field"><label class="label">Ubah PIN Admin</label><input class="input mono" data-input="set-adminPin" value="${esc(state.settings.adminPin)}" /></div>
+            <div class="row">
+              <button class="btn btn-primary btn-sm" data-action="export-json">${I.download} Export JSON Backup</button>
+              <button class="btn btn-secondary btn-sm" data-action="export-csv">${I.download} Export Order CSV</button>
+              <button class="btn btn-danger btn-sm" data-action="reset-all">Reset Data Demo</button>
+            </div>
+          </div>
+          <div class="card stack">
+            <h3>Audit Log (${state.auditLogs.length})</h3>
+            <div class="stack" style="gap:6px;max-height:200px;overflow-y:auto">
+              ${state.auditLogs.map(l => `<div class="card-soft between" style="font-size:11.5px"><span>${esc(l.text)}</span><span class="mono muted">${esc(l.time)}</span></div>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="wrap stack" style="padding-top:16px">
+          <div class="between"><h1>Admin Console</h1><button class="btn btn-ghost btn-sm" data-action="adm-lock">Kunci</button></div>
+          <div class="admin-layout">
+            <aside class="admin-side">
+              ${mods.map(([id, lbl]) => `<button class="adm-nav ${tab === id ? 'active' : ''}" data-action="adm-tab" data-tab="${id}">${lbl}</button>`).join('')}
+            </aside>
+            <section class="stack">${content}</section>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       10. MAIN RENDER & CENTRALIZED DELEGATION
+       ===================================================================== */
+    function render() {
+      applyTheme();
+      let main = '';
+      if (ui.route === 'home') main = renderHome();
+      else if (ui.route === 'checkout') main = renderCheckout();
+      else if (ui.route === 'pricelist') main = renderPriceList();
+      else if (ui.route === 'track') main = renderTrack();
+      else if (ui.route === 'reviews') main = renderReviews();
+      else if (ui.route === 'lounge') main = renderLounge();
+      else if (ui.route === 'profile') main = renderProfile();
+      else if (ui.route === 'admin') main = renderAdmin();
+      document.getElementById('app').innerHTML = renderHeader() + `<main style="flex:1">${main}</main>` + renderFooter() + renderBottomNav();
+    }
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const a = btn.getAttribute('data-action');
+
+      if (a === 'open-drawer') return openDrawer();
+      if (a === 'close-drawer') return closeDrawer();
+      if (a === 'close-modal') return closeModal();
+      if (a === 'modal-bg' && e.target === btn) return closeModal();
+      if (a === 'open-demo') return openDemoModal();
+      if (a === 'open-theme') return openThemeModal();
+      if (a === 'open-cart') return openCartModal();
+      if (a === 'open-wizard') return openWizardModal();
+      if (a === 'open-cs') return openCsModal();
+      if (a === 'open-video') return openVideoModal();
+
+      if (a === 'nav') { ui.route = btn.getAttribute('data-route'); closeDrawer(); closeModal(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      if (a === 'go-buy') return startDirectCheckout(btn.getAttribute('data-lane'), btn.getAttribute('data-amt'));
+      if (a === 'd-lane') { ui.directLane = normalizeLane(btn.getAttribute('data-lane')); render(); return; }
+      if (a === 'd-amt') { ui.directAmt = Number(btn.getAttribute('data-amt')) || 200; render(); return; }
+      if (a === 'set-theme') { state.settings.theme = btn.getAttribute('data-theme'); persist(); render(); toast('Tema diperbarui', 'ok'); return; }
+      if (a === 'set-layout') { state.settings.homeLayout = btn.getAttribute('data-layout'); persist(); render(); toast('Layout beranda diperbarui', 'ok'); return; }
+      if (a === 'wiz-q') { ui.wizard[btn.getAttribute('data-q') === '1' ? 'q1' : 'q2'] = btn.getAttribute('data-v'); openWizardModal(); return; }
+      if (a === 'switch-role') { const u = currentUser(); if (u) { u.role = btn.getAttribute('data-role'); persist(); closeModal(); render(); toast('VIP role diperbarui', 'ok'); } return; }
+      if (a === 'login-as') { state.currentUserId = btn.getAttribute('data-id'); persist(); render(); return; }
+      if (a === 'pick-banner') { const u = currentUser(); if (u) { u.banner = btn.getAttribute('data-id'); u.customBanner = ''; persist(); render(); toast('Banner profil diganti', 'ok'); } return; }
+      if (a === 'cart-del') { ui.cart.splice(Number(btn.getAttribute('data-idx')), 1); openCartModal(); render(); return; }
+      if (a === 'cart-checkout') { const first = ui.cart[0]; if (first) startDirectCheckout(first.lane, first.amount); return; }
+
+      if (a === 'co-switch-lane') { ui.co.lane = normalizeLane(btn.getAttribute('data-lane')); ui.co.gpVerified = false; render(); return; }
+      if (a === 'co-nom') { ui.co.amount = Number(btn.getAttribute('data-val')) || 200; render(); return; }
+      if (a === 'co-step-amt') { ui.co.amount = Math.max(50, Math.min(5000, ui.co.amount + Number(btn.getAttribute('data-d')))); render(); return; }
+      if (a === 'co-back') { if (ui.co.step > 1) ui.co.step--; else ui.route = 'home'; render(); return; }
+      if (a === 'co-next') {
+        const co = ui.co;
+        if (co.step === 1 && co.username.trim().length < 3) return toast('Masukkan username Roblox minimal 3 karakter', 'err');
+        if (co.step === 2 && co.lane === 'gamepass' && !co.gpVerified) return toast('Tekan "Cek gamepass" dulu untuk verifikasi', 'err');
+        if (co.step === 2 && co.lane === 'login' && (!co.password.trim() || !co.loginConsent)) return toast('Lengkapi password & centang persetujuan keamanan', 'err');
+        co.step = Math.min(4, co.step + 1); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return;
+      }
+      if (a === 'wt-tog') { const i = Number(btn.getAttribute('data-i')); ui.wtPlaying[i] = !ui.wtPlaying[i]; render(); return; }
+      if (a === 'toggle-gp-sim') { ui.co.gpDemoFound = !ui.co.gpDemoFound; render(); return; }
+      if (a === 'check-gp') {
+        if (ui.co.gpDemoFound) { ui.co.gpVerified = true; ui.co.gpPassId = '1738' + Math.floor(10000 + Math.random() * 89999); render(); toast('Gamepass terverifikasi!', 'ok'); }
+        else { openModal(`<div class="stack" style="text-align:center;align-items:center"><h3>Gamepass Tidak Ditemukan</h3><p class="muted" style="font-size:13px">Pastikan harga gamepass sudah diset <strong>${gpGross(ui.co.amount)} R$</strong> dan status Item for Sale aktif.</p><div class="grid g2" style="width:100%"><button class="btn btn-ghost" data-action="close-modal">Tutup</button><button class="btn btn-primary" data-action="sim-gp-ok">Simulasi Ditemukan</button></div></div>`); }
+        return;
+      }
+      if (a === 'sim-gp-ok') { ui.co.gpDemoFound = true; ui.co.gpVerified = true; ui.co.gpPassId = '1738204417'; closeModal(); render(); toast('Gamepass disimulasikan Ditemukan!', 'ok'); return; }
+      if (a === 'co-pm') { ui.co.pmId = btn.getAttribute('data-id'); render(); return; }
+      if (a === 'apply-voucher') {
+        const code = ui.co.voucherCode.trim().toUpperCase();
+        const v = state.vouchers.find(x => x.active && x.code.toUpperCase() === code);
+        if (!v) { ui.co.appliedVoucher = null; toast('Kode voucher tidak ditemukan', 'err'); }
+        else { ui.co.appliedVoucher = v; toast('Voucher ' + v.code + ' aktif!', 'ok'); }
+        render(); return;
+      }
+      if (a === 'clear-proof') { ui.co.proof = ''; render(); return; }
+      if (a === 'place-order') {
+        const tot = calcCheckoutTotals();
+        if (!tot.pm) return toast('Pilih metode pembayaran aktif', 'err');
+        const id = 'OMG-' + Math.floor(100000 + Math.random() * 899999);
+        const isDemo = btn.getAttribute('data-demo') === '1';
+        const ord = {
+          id, lane: normalizeLane(ui.co.lane), username: ui.co.username.replace('@', '').trim() || 'Player',
+          amount: ui.co.amount, grossPrice: ui.co.lane === 'gamepass' ? gpGross(ui.co.amount) : 0,
+          subtotal: tot.subtotal, vipDiscount: tot.vipDiscount, voucherDiscount: tot.voucherDiscount,
+          paymentFee: tot.fee, total: tot.total,
+          paymentMethod: { id: tot.pm.id, name: tot.pm.name, type: tot.pm.type, number: tot.pm.number, holder: tot.pm.holder },
+          status: isDemo ? 'Diproses' : 'Menunggu Pembayaran',
+          whatsapp: ui.co.whatsapp, note: ui.co.note, proof: ui.co.proof,
+          createdAt: Date.now(), pendingUntil: ui.co.lane === 'gamepass' ? Date.now() + 1000 * 60 * 60 * 120 : null,
+          credentials: ui.co.lane === 'login' ? { password: ui.co.password, backupCodes: ui.co.backupCodes } : null,
+          credWiped: false, credRevealed: false
+        };
+        state.orders.unshift(ord);
+        const u = currentUser(); if (u) u.spent += tot.total;
+        ui.co.lastOrderId = id; ui.co.step = 4;
+        logAudit('Order baru: ' + id + ' (' + LANES[ord.lane].short + ')');
+        render(); toast('Pesanan ' + id + ' dibuat!', 'ok'); return;
+      }
+
+      if (a === 'copy-str') return copyText(btn.getAttribute('data-v'));
+      if (a === 'copy-pricelist') {
+        const txt = `*PRICE LIST ${state.settings.storeName}*\n` + state.settings.nominalPresets.map(n => `• ${n} R$: User ${rp(n * state.rates.username)} | GP ${rp(n * state.rates.gamepass)} | Login ${rp(n * state.rates.login)}`).join('\n');
+        return copyText(txt, 'Price list disalin untuk WA!');
+      }
+      if (a === 'rev-f') { ui.revFilter = btn.getAttribute('data-v'); render(); return; }
+      if (a === 'rev-vote') { const r = state.reviews.find(x => x.id === btn.getAttribute('data-id')); if (r) { r.helpful++; persist(); render(); } return; }
+      if (a === 'add-review') {
+        const txt = document.getElementById('rev-text')?.value.trim();
+        if (!txt) return toast('Tulis isi ulasan dulu', 'err');
+        const u = currentUser();
+        state.reviews.unshift({ id: 'r' + Date.now(), lane: document.getElementById('rev-lane').value, user: u ? u.roblox : 'Tamu', vip: userTier().name, stars: Number(document.getElementById('rev-stars').value), text: txt, photo: '', verified: !!u, helpful: 0, reply: '', date: 'Baru saja' });
+        persist(); render(); toast('Terima kasih atas ulasanmu!', 'ok'); return;
+      }
+      if (a === 'ch-set') { ui.loungeCh = btn.getAttribute('data-ch'); render(); return; }
+      if (a === 'msg-like') { const m = state.messages.find(x => x.id === btn.getAttribute('data-id')); if (m) { m.likes++; persist(); render(); } return; }
+      if (a === 'msg-send') {
+        const inp = document.getElementById('lounge-inp'); const txt = inp?.value.trim();
+        if (!txt) return;
+        const now = Date.now();
+        if (now - ui.lastChatSentAt < state.settings.slowmodeSec * 1000) return toast('Tunggu slowmode sebentar ya', 'warn');
+        const u = currentUser();
+        state.messages.push({ id: 'm' + now, ch: ui.loungeCh, userId: u?.id || '', user: u ? u.name : 'Tamu', role: userTier().name, banner: u?.banner || 'b-obsidian', text: txt, replyTo: '', orderId: '', pinned: false, likes: 0, reports: 0, time: 'Baru saja' });
+        ui.lastChatSentAt = now; persist(); render(); return;
+      }
+
+      if (a === 'adm-jump') { closeModal(); state.adminUnlocked = true; state.adminTab = btn.getAttribute('data-tab'); ui.route = 'admin'; render(); return; }
+      if (a === 'adm-unlock') {
+        if ((document.getElementById('adm-pin-inp')?.value || '') === state.settings.adminPin) { state.adminUnlocked = true; render(); toast('Admin berhasil dibuka', 'ok'); }
+        else toast('PIN Admin salah', 'err');
+        return;
+      }
+      if (a === 'adm-lock') { state.adminUnlocked = false; render(); return; }
+      if (a === 'adm-tab') { state.adminTab = btn.getAttribute('data-tab'); render(); return; }
+      if (a === 'set-store-status') { state.settings.storeStatus = btn.getAttribute('data-v'); persist(); render(); return; }
+      if (a === 'pm-add') return openPaymentFormModal(null);
+      if (a === 'pm-edit') return openPaymentFormModal(btn.getAttribute('data-id'));
+      if (a === 'pm-toggle') { const p = state.paymentMethods.find(x => x.id === btn.getAttribute('data-id')); if (p) { p.active = !p.active; persist(); render(); } return; }
+      if (a === 'pm-del') { state.paymentMethods = state.paymentMethods.filter(x => x.id !== btn.getAttribute('data-id')); persist(); render(); toast('Metode dihapus', 'ok'); return; }
+      if (a === 'pm-move') {
+        const idx = Number(btn.getAttribute('data-idx')), d = Number(btn.getAttribute('data-d')), n = idx + d;
+        if (n >= 0 && n < state.paymentMethods.length) {
+          const tmp = state.paymentMethods[idx]; state.paymentMethods[idx] = state.paymentMethods[n]; state.paymentMethods[n] = tmp;
+          persist(); render();
+        }
+        return;
+      }
+      if (a === 'reset-hero') { state.settings.heroImage = ''; persist(); render(); return; }
+      if (a === 'reset-logo') { state.settings.logoImage = ''; persist(); render(); return; }
+      if (a === 'ord-status') {
+        const o = state.orders.find(x => x.id === btn.getAttribute('data-id'));
+        if (o) {
+          o.status = btn.getAttribute('data-s');
+          if (o.status === 'Selesai' && o.lane === 'login') { o.credentials = null; o.credWiped = true; }
+          logAudit(`Order ${o.id} -> ${o.status}`); render(); toast('Status diperbarui', 'ok');
+        }
+        return;
+      }
+      if (a === 'ord-reveal') {
+        const o = state.orders.find(x => x.id === btn.getAttribute('data-id'));
+        if (o && o.credentials) {
+          logAudit(`Reveal kredensial 1x: ${o.id}`);
+          openModal(`<h3>Kredensial ${esc(o.id)}</h3><div class="card-soft mono" style="margin-top:10px">Password: ${esc(o.credentials.password)}<br>Backup: ${esc(o.credentials.backupCodes)}</div><p class="muted" style="font-size:11px;margin-top:8px">Akses ini dicatat di Audit Log dan akan terhapus permanen saat status Selesai.</p>`);
+        }
+        return;
+      }
+      if (a === 'v-del') { state.vouchers = state.vouchers.filter(v => v.id !== btn.getAttribute('data-id')); persist(); render(); return; }
+      if (a === 'rev-del') { state.reviews = state.reviews.filter(r => r.id !== btn.getAttribute('data-id')); persist(); render(); return; }
+      if (a === 'export-json') return copyText(JSON.stringify(state), 'Backup JSON disalin ke clipboard!');
+      if (a === 'export-csv') {
+        const csv = 'Invoice,Jalur,Username,Robux,Total,Status\n' + state.orders.map(o => `${o.id},${o.lane},${o.username},${o.amount},${o.total},${o.status}`).join('\n');
+        return copyText(csv, 'CSV pesanan disalin ke clipboard!');
+      }
+      if (a === 'reset-all') { safeStorage.remove(STORE_KEY); state = makeDefaultState(); closeModal(); render(); toast('Data direset ke awal', 'ok'); return; }
+    });
+
+    document.addEventListener('submit', e => {
+      if (e.target.id === 'pm-form') {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const id = fd.get('id') || ('pm-' + Date.now());
+        const obj = {
+          id, type: fd.get('type'), name: String(fd.get('name')).trim(),
+          number: String(fd.get('number')).trim(), holder: String(fd.get('holder')).trim(),
+          fee: Number(fd.get('fee')) || 0, instructions: String(fd.get('instructions')).trim(),
+          image: fd.get('image') || '', active: true
+        };
+        const idx = state.paymentMethods.findIndex(x => x.id === id);
+        if (idx >= 0) { obj.active = state.paymentMethods[idx].active; state.paymentMethods[idx] = obj; }
+        else state.paymentMethods.push(obj);
+        logAudit('Simpan metode bayar: ' + obj.name);
+        closeModal(); render(); toast('Metode pembayaran disimpan!', 'ok');
+      }
+    });
+
+    let avaTimer = null;
+    document.addEventListener('input', e => {
+      const el = e.target; const k = el.getAttribute('data-input'); if (!k) return;
+      if (k === 'co-username') {
+        ui.co.username = el.value;
+        const clean = el.value.replace('@', '').trim();
+        const circle = document.getElementById('co-ava-circle');
+        const meta = document.getElementById('co-ava-meta');
+        clearTimeout(avaTimer);
+        if (clean.length < 3) {
+          ui.co.avatarReady = false; ui.co.avatarLoading = false; ui.co.avatarUrl = '';
+          if (circle) circle.innerHTML = I.user;
+          if (meta) meta.textContent = 'Ketik minimal 3 karakter untuk menampilkan avatar Roblox.';
+          return;
+        }
+        ui.co.avatarLoading = true;
+        if (circle) circle.innerHTML = '<div class="u-shimmer"></div>';
+        avaTimer = setTimeout(async () => {
+          ui.co.avatarLoading = false;
+          ui.co.avatarReady = true;
+          ui.co.displayName = clean;
+          ui.co.avatarUrl = '';
+          if (state.settings.robloxProxyUrl) {
+            try {
+              const res = await fetch(state.settings.robloxProxyUrl.replace(/\/$/, '') + '?username=' + encodeURIComponent(clean));
+              if (res.ok) {
+                const data = await res.json();
+                if (data.avatarUrl) ui.co.avatarUrl = data.avatarUrl;
+                if (data.displayName) ui.co.displayName = data.displayName;
+              }
+            } catch (err) { /* fallback to deterministic SVG */ }
+          }
+          const c2 = document.getElementById('co-ava-circle');
+          const m2 = document.getElementById('co-ava-meta');
+          if (c2) c2.innerHTML = ui.co.avatarUrl ? `<img src="${esc(ui.co.avatarUrl)}" alt="Avatar">` : robloxAvatarSvg(clean, 44);
+          if (m2) m2.innerHTML = `Terdeteksi: <strong>${esc(ui.co.displayName)}</strong> (@${esc(clean)})`;
+        }, 380);
+      } else if (k === 'co-amt') { ui.co.amount = Math.max(50, Math.min(5000, Number(el.value) || 50)); render(); }
+      else if (k === 'co-wa') ui.co.whatsapp = el.value;
+      else if (k === 'co-note') ui.co.note = el.value;
+      else if (k === 'co-gpurl') ui.co.gpUrl = el.value;
+      else if (k === 'co-pass') ui.co.password = el.value;
+      else if (k === 'co-codes') ui.co.backupCodes = el.value;
+      else if (k === 'co-voucher') ui.co.voucherCode = el.value;
+      else if (k === 'budget') { ui.budgetInput = el.value; render(); }
+      else if (k === 'track-q') { ui.trackQuery = el.value; render(); }
+      else if (k.startsWith('set-')) { state.settings[k.slice(4)] = el.value; persist(); }
+      else if (k.startsWith('rate-')) { state.rates[k.slice(5)] = Math.max(10, Number(el.value) || 140); persist(); }
+      else if (k.startsWith('stock-')) { state.stock[k.slice(6)] = Math.max(0, Number(el.value) || 0); persist(); }
+    });
+
+    document.addEventListener('change', e => {
+      const el = e.target; const k = el.getAttribute('data-change'); if (!k) return;
+      if (k === 'co-gpconfirm') ui.co.gpConfirm = el.checked;
+      else if (k === 'co-lconsent') ui.co.loginConsent = el.checked;
+      else if (k === 'set-videoMode') { state.settings.videoMode = el.value; persist(); render(); }
+      else if (k === 'upload-proof' && el.files[0]) compressImg(el.files[0], 720, 0.8, false, url => { ui.co.proof = url; render(); toast('Bukti transfer diunggah', 'ok'); });
+      else if (k === 'upload-hero' && el.files[0]) compressImg(el.files[0], 1100, 0.82, false, url => { state.settings.heroImage = url; logAudit('Upload Hero Banner baru'); render(); toast('Hero Banner diperbarui!', 'ok'); });
+      else if (k === 'upload-logo' && el.files[0]) compressImg(el.files[0], 220, 0.9, true, url => { state.settings.logoImage = url; logAudit('Upload Logo Toko baru'); render(); toast('Logo toko diperbarui!', 'ok'); });
+      else if (k === 'upload-avatar' && el.files[0]) compressImg(el.files[0], 240, 0.85, false, url => { const u = currentUser(); if (u) { u.avatar = url; persist(); render(); toast('Foto profil diperbarui', 'ok'); } });
+      else if (k === 'upload-ubanner' && el.files[0]) compressImg(el.files[0], 800, 0.8, false, url => { const u = currentUser(); if (u) { u.customBanner = url; persist(); render(); toast('Banner profil diperbarui', 'ok'); } });
+    });
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeDrawer(); } });
+
+    setInterval(() => {
+      if (ui.route === 'checkout' && ui.co.step === 2 && ui.co.lane === 'gamepass') {
+        ui.wtTick = (ui.wtTick + 1) % 3;
+        render();
+      }
+      if (ui.route === 'checkout' && ui.co.step === 3 && ui.co.timerSec > 0) {
+        ui.co.timerSec--;
+      }
+    }, 2400);
+
+    render();
+  })();
+  </script>
+</body>
+</html>

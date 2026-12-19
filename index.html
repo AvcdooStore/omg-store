@@ -697,11 +697,17 @@
         await sb.from('store_config').upsert({
           id: 1,
           data: {
-            settings: safeSettings,
+            settings: Object.assign({}, safeSettings, {
+              heroImage: (safeSettings.heroImage || '').startsWith('data:') ? '' : safeSettings.heroImage,
+              logoImage: (safeSettings.logoImage || '').startsWith('data:') ? '' : safeSettings.logoImage,
+              videoDataUrl: ''
+            }),
             rates: state.rates,
             stock: state.stock,
             queue: state.queue,
-            paymentMethods: state.paymentMethods
+            paymentMethods: state.paymentMethods.map(pm => Object.assign({}, pm, {
+              image: (pm.image || '').startsWith('data:') ? '' : pm.image
+            }))
           },
           updated_at: new Date().toISOString()
         });
@@ -1777,10 +1783,13 @@
           <div class="field"><label class="label">Biaya Admin (Rp)</label><input class="input mono" type="number" name="fee" value="${p.fee || 0}" /></div>
           <div class="field"><label class="label">Instruksi Pembayaran</label><textarea class="textarea" name="instructions" placeholder="Petunjuk transfer...">${esc(p.instructions)}</textarea></div>
           <div class="field">
-            <label class="label">Gambar QRIS / Logo Pembayaran</label>
+            <label class="label">URL Gambar QRIS / Logo (Disarankan)</label>
+            <input class="input" name="image" id="pm-img-data" value="${esc(p.image || '')}" placeholder="https://.../qris.jpg (atau upload file di bawah)" />
+          </div>
+          <div class="field">
+            <label class="label">Atau Upload File (Otomatis dikompres JPEG kecil)</label>
             <input type="file" accept="image/*" class="input" id="pm-file-inp" />
-            <input type="hidden" name="image" id="pm-img-data" value="${esc(p.image || '')}" />
-            <div id="pm-img-prev">${p.image ? `<img src="${p.image}" style="width:130px;border-radius:10px;background:#FFF;padding:4px;margin-top:6px">` : ''}</div>
+            <div id="pm-img-prev">${p.image ? `<img src="${esc(p.image)}" style="width:130px;border-radius:10px;background:#FFF;padding:4px;margin-top:6px">` : ''}</div>
           </div>
           <input type="hidden" name="id" value="${esc(p.id)}" />
           <div class="row" style="justify-content:flex-end">
@@ -1792,7 +1801,7 @@
       const fi = document.getElementById('pm-file-inp');
       if (fi) fi.onchange = () => {
         if (!fi.files[0]) return;
-        compressImg(fi.files[0], 640, 0.92, true, url => {
+        compressImg(fi.files[0], 480, 0.72, false, url => {
           document.getElementById('pm-img-data').value = url;
           document.getElementById('pm-img-prev').innerHTML = `<img src="${url}" style="width:130px;border-radius:10px;background:#FFF;padding:4px;margin-top:6px">`;
         });

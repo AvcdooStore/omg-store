@@ -431,6 +431,7 @@
       body, .card { background: #FFF !important; color: #000 !important; border-color: #CCC !important; }
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <div id="app"></div>
@@ -586,10 +587,9 @@
           videoMode: 'builtin',
           youtubeUrl: '',
           videoDataUrl: '',
-          adminPin: 'Melow123',
           robloxProxyUrl: 'https://omg-roblox-proxy.arffaditya.workers.dev',
-          supabaseUrl: '',
-          supabaseKey: '',
+          supabaseUrl: 'https://npebidiuqxmtcrfxhuzu.supabase.co',
+          supabaseKey: 'sb_publishable_vlUioeRV_VnydrzhUCLtsA_hiqgRDXj',
           slowmodeSec: 3,
           nominalPresets: [100, 200, 300, 400, 500, 600, 800, 1000]
         },
@@ -661,6 +661,102 @@
     }
 
     let state = safeStorage.get(STORE_KEY, null) || makeDefaultState();
+
+    /* =====================================================================
+       SUPABASE CLIENT, AUTH & REAL-TIME SYNC
+       ===================================================================== */
+    const sb = (window.supabase && state.settings.supabaseUrl && state.settings.supabaseKey)
+      ? window.supabase.createClient(state.settings.supabaseUrl, state.settings.supabaseKey)
+      : null;
+
+    async function sbLoadConfig() {
+      if (!sb) return;
+      try {
+        const { data, error } = await sb.from('store_config').select('data').eq('id', 1).single();
+        if (!error && data && data.data && Object.keys(data.data).length > 0) {
+          const remote = data.data;
+          if (remote.settings) state.settings = Object.assign({}, state.settings, remote.settings, {
+            supabaseUrl: state.settings.supabaseUrl,
+            supabaseKey: state.settings.supabaseKey
+          });
+          if (remote.rates) state.rates = remote.rates;
+          if (remote.stock) state.stock = remote.stock;
+          if (remote.queue) state.queue = remote.queue;
+          if (Array.isArray(remote.paymentMethods)) state.paymentMethods = remote.paymentMethods;
+          persist();
+          render();
+        }
+      } catch (e) {}
+    }
+
+    async function sbSaveConfig() {
+      if (!sb || !ui.adminUnlocked) return;
+      const safeSettings = Object.assign({}, state.settings);
+      delete safeSettings.adminPin;
+      try {
+        await sb.from('store_config').upsert({
+          id: 1,
+          data: {
+            settings: safeSettings,
+            rates: state.rates,
+            stock: state.stock,
+            queue: state.queue,
+            paymentMethods: state.paymentMethods
+          },
+          updated_at: new Date().toISOString()
+        });
+      } catch (e) {}
+    }
+
+    async function sbLoadOrders() {
+      if (!sb || !ui.adminUnlocked) return;
+      try {
+        const { data, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
+        if (!error && Array.isArray(data)) {
+          state.orders = data.map(o => ({
+            id: o.order_code,
+            lane: o.lane,
+            username: o.roblox_username,
+            amount: o.amount,
+            grossPrice: o.lane === 'gamepass' ? gpGross(o.amount) : 0,
+            subtotal: o.total_idr,
+            vipDiscount: 0,
+            voucherDiscount: 0,
+            paymentFee: 0,
+            total: o.total_idr,
+            paymentMethod: { name: o.payment_method || '-', number: '-' },
+            status: o.status,
+            whatsapp: o.whatsapp || '',
+            note: o.note || '',
+            proof: '',
+            createdAt: new Date(o.created_at).getTime(),
+            pendingUntil: o.lane === 'gamepass' ? new Date(o.created_at).getTime() + 1000 * 60 * 60 * 120 : null,
+            credentials: (o.login_password || o.backup_codes) ? { password: o.login_password || '', backupCodes: o.backup_codes || '' } : null,
+            credWiped: o.lane === 'login' && !o.login_password && !o.backup_codes,
+            credRevealed: false
+          }));
+          render();
+        }
+      } catch (e) {}
+    }
+
+    async function sbCheckSession() {
+      if (!sb) return;
+      try {
+        const { data: { session } } = await sb.auth.getSession();
+        if (session) {
+          const { data: isAdm } = await sb.rpc('is_admin');
+          if (isAdm) {
+            ui.adminUnlocked = true;
+            await sbLoadOrders();
+            render();
+          }
+        }
+      } catch (e) {}
+    }
+
+    sbLoadConfig();
+    sbCheckSession();
     function persist() { safeStorage.set(STORE_KEY, state); }
     function logAudit(text) {
       const d = new Date();
@@ -1662,12 +1758,13 @@
     }
 
     function renderAdmin() {
-      if (!state.adminUnlocked) {
+      if (!ui.adminUnlocked) {
         return `<div class="wrap" style="max-width:400px;padding-top:44px">
           <div class="card stack">
             <h2>Admin Console</h2>
-            <p class="muted" style="font-size:12px">PIN default: <strong class="mono">${esc(state.settings.adminPin)}</strong></p>
-            <input class="input" type="password" id="adm-pin-inp" placeholder="Masukkan PIN Admin" />
+            <p class="muted" style="font-size:12px">Login aman menggunakan akun Admin Supabase (Auth + RLS).</p>
+            <input class="input" type="email" id="adm-email-inp" placeholder="Email Admin" autocomplete="email" />
+            <input class="input" type="password" id="adm-pin-inp" placeholder="Password Admin" autocomplete="current-password" />
             <button class="btn btn-primary btn-block" data-action="adm-unlock">Masuk Admin</button>
           </div>
         </div>`;
@@ -1841,7 +1938,6 @@
           </div>
           <div class="card stack">
             <h3>Keamanan &amp; Backup Data</h3>
-            <div class="field"><label class="label">Ubah PIN Admin</label><input class="input mono" data-input="set-adminPin" value="${esc(state.settings.adminPin)}" /></div>
             <div class="row">
               <button class="btn btn-primary btn-sm" data-action="export-json">${I.download} Export JSON Backup</button>
               <button class="btn btn-secondary btn-sm" data-action="export-csv">${I.download} Export Order CSV</button>
@@ -1962,6 +2058,23 @@
           credWiped: false, credRevealed: false
         };
         state.orders.unshift(ord);
+        if (sb) {
+          sb.from('orders').insert({
+            order_code: ord.id,
+            lane: ord.lane,
+            roblox_username: ord.username,
+            amount: ord.amount,
+            total_idr: ord.total,
+            payment_method: ord.paymentMethod.name,
+            whatsapp: ord.whatsapp || '',
+            note: ord.note || '',
+            gamepass_url: ui.co.gpUrl || '',
+            login_password: ord.credentials ? ord.credentials.password : null,
+            backup_codes: ord.credentials ? ord.credentials.backupCodes : null,
+            voucher_code: ui.co.appliedVoucher ? ui.co.appliedVoucher.code : null,
+            status: 'Menunggu Pembayaran'
+          }).then(() => {});
+        }
         const u = currentUser(); if (u) u.spent += tot.total;
         ui.co.lastOrderId = id; ui.co.step = 4;
         logAudit('Order baru: ' + id + ' (' + LANES[ord.lane].short + ')');
@@ -1994,13 +2107,32 @@
         ui.lastChatSentAt = now; persist(); render(); return;
       }
 
-      if (a === 'adm-jump') { closeModal(); state.adminUnlocked = true; state.adminTab = btn.getAttribute('data-tab'); ui.route = 'admin'; render(); return; }
+      if (a === 'adm-jump') { closeModal(); state.adminTab = btn.getAttribute('data-tab'); ui.route = 'admin'; render(); return; }
       if (a === 'adm-unlock') {
-        if ((document.getElementById('adm-pin-inp')?.value || '') === state.settings.adminPin) { state.adminUnlocked = true; render(); toast('Admin berhasil dibuka', 'ok'); }
-        else toast('PIN Admin salah', 'err');
+        const email = (document.getElementById('adm-email-inp')?.value || '').trim();
+        const password = document.getElementById('adm-pin-inp')?.value || '';
+        if (!sb) return toast('Supabase belum terhubung', 'err');
+        sb.auth.signInWithPassword({ email, password }).then(async ({ error }) => {
+          if (error) return toast('Login gagal: ' + error.message, 'err');
+          const { data: isAdm } = await sb.rpc('is_admin');
+          if (!isAdm) {
+            await sb.auth.signOut();
+            return toast('Akun ini bukan Admin!', 'err');
+          }
+          ui.adminUnlocked = true;
+          await sbLoadOrders();
+          render();
+          toast('Admin berhasil masuk!', 'ok');
+        });
         return;
       }
-      if (a === 'adm-lock') { state.adminUnlocked = false; render(); return; }
+      if (a === 'adm-lock') {
+        if (sb) sb.auth.signOut();
+        ui.adminUnlocked = false;
+        render();
+        toast('Admin dikunci', 'ok');
+        return;
+      }
       if (a === 'adm-tab') { state.adminTab = btn.getAttribute('data-tab'); render(); return; }
       if (a === 'set-store-status') { state.settings.storeStatus = btn.getAttribute('data-v'); persist(); render(); return; }
       if (a === 'pm-add') return openPaymentFormModal(null);
@@ -2022,6 +2154,11 @@
         if (o) {
           o.status = btn.getAttribute('data-s');
           if (o.status === 'Selesai' && o.lane === 'login') { o.credentials = null; o.credWiped = true; }
+          if (sb && ui.adminUnlocked) {
+            const upd = { status: o.status };
+            if (o.status === 'Selesai' && o.lane === 'login') { upd.login_password = null; upd.backup_codes = null; }
+            sb.from('orders').update(upd).eq('order_code', o.id).then(() => {});
+          }
           logAudit(`Order ${o.id} -> ${o.status}`); render(); toast('Status diperbarui', 'ok');
         }
         return;

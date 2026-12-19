@@ -708,6 +708,45 @@
       } catch (e) {}
     }
 
+    let sbCfgTimer = null;
+    function sbSaveConfigDebounced() {
+      if (!sb || !ui.adminUnlocked) return;
+      clearTimeout(sbCfgTimer);
+      sbCfgTimer = setTimeout(() => { sbSaveConfig(); }, 600);
+    }
+
+    async function sbTrackOrder(query) {
+      if (!sb) return toast('Supabase belum terhubung', 'err');
+      const code = (query || '').trim().toUpperCase();
+      if (!code) return toast('Masukkan kode invoice OMG-...', 'err');
+      try {
+        const { data, error } = await sb.rpc('track_order', { p_code: code });
+        if (error) return toast('Gagal melacak: ' + error.message, 'err');
+        const row = Array.isArray(data) ? data[0] : data;
+        if (!row) return toast('Pesanan tidak ditemukan di database', 'err');
+        const mapped = {
+          id: row.order_code || code,
+          lane: normalizeLane(row.lane),
+          username: row.roblox_username || '-',
+          amount: Number(row.amount) || 0,
+          grossPrice: row.lane === 'gamepass' ? gpGross(row.amount) : 0,
+          total: Number(row.total_idr) || 0,
+          paymentMethod: { name: row.payment_method || '-', number: '-' },
+          status: row.status || 'Menunggu Pembayaran',
+          createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now(),
+          credWiped: row.lane === 'login' && (row.status === 'Selesai')
+        };
+        const idx = state.orders.findIndex(o => o.id === mapped.id);
+        if (idx >= 0) state.orders[idx] = Object.assign({}, state.orders[idx], mapped);
+        else state.orders.unshift(mapped);
+        ui.trackQuery = mapped.id;
+        render();
+        toast('Status pesanan dimuat dari server!', 'ok');
+      } catch (e) {
+        toast('Terjadi kesalahan saat melacak pesanan', 'err');
+      }
+    }
+
     async function sbLoadOrders() {
       if (!sb || !ui.adminUnlocked) return;
       try {
@@ -1602,7 +1641,10 @@
       return `
         <div class="wrap stack" style="padding-top:16px">
           <h1>Cek Pesanan</h1>
-          <input class="input" data-input="track-q" value="${esc(ui.trackQuery)}" placeholder="Cari Invoice ID (OMG-...) atau @username" />
+          <div class="row">
+            <input class="input" style="flex:1" data-input="track-q" value="${esc(ui.trackQuery)}" placeholder="Masukkan Invoice ID (OMG-...) atau @username" />
+            <button class="btn btn-primary" data-action="track-server">${I.search} Cek Server</button>
+          </div>
           ${list.map(o => `<div class="card stack">
             <div class="between"><strong class="mono">${esc(o.id)}</strong><span class="pill ${o.status === 'Selesai' ? 'pill-ok' : o.status === 'Dibatalkan' ? 'pill-err' : 'pill-accent'}">${esc(o.status)}</span></div>
             <div class="between" style="font-size:13px"><span>@${esc(o.username)} • ${esc(LANES[o.lane].short)}</span><strong class="mono">${num(o.amount)} R$ • ${rp(o.total)}</strong></div>
@@ -2003,8 +2045,8 @@
       if (a === 'go-buy') return startDirectCheckout(btn.getAttribute('data-lane'), btn.getAttribute('data-amt'));
       if (a === 'd-lane') { ui.directLane = normalizeLane(btn.getAttribute('data-lane')); render(); return; }
       if (a === 'd-amt') { ui.directAmt = Number(btn.getAttribute('data-amt')) || 200; render(); return; }
-      if (a === 'set-theme') { state.settings.theme = btn.getAttribute('data-theme'); persist(); render(); toast('Tema diperbarui', 'ok'); return; }
-      if (a === 'set-layout') { state.settings.homeLayout = btn.getAttribute('data-layout'); persist(); render(); toast('Layout beranda diperbarui', 'ok'); return; }
+      if (a === 'set-theme') { state.settings.theme = btn.getAttribute('data-theme'); persist(); sbSaveConfigDebounced(); render(); toast('Tema diperbarui', 'ok'); return; }
+      if (a === 'set-layout') { state.settings.homeLayout = btn.getAttribute('data-layout'); persist(); sbSaveConfigDebounced(); render(); toast('Layout beranda diperbarui', 'ok'); return; }
       if (a === 'wiz-q') { ui.wizard[btn.getAttribute('data-q') === '1' ? 'q1' : 'q2'] = btn.getAttribute('data-v'); openWizardModal(); return; }
       if (a === 'switch-role') { const u = currentUser(); if (u) { u.role = btn.getAttribute('data-role'); persist(); closeModal(); render(); toast('VIP role diperbarui', 'ok'); } return; }
       if (a === 'login-as') { state.currentUserId = btn.getAttribute('data-id'); persist(); render(); return; }
@@ -2081,6 +2123,7 @@
         render(); toast('Pesanan ' + id + ' dibuat!', 'ok'); return;
       }
 
+      if (a === 'track-server') { return sbTrackOrder(ui.trackQuery); }
       if (a === 'copy-str') return copyText(btn.getAttribute('data-v'));
       if (a === 'copy-pricelist') {
         const txt = `*PRICE LIST ${state.settings.storeName}*\n` + state.settings.nominalPresets.map(n => `• ${n} R$: User ${rp(n * state.rates.username)} | GP ${rp(n * state.rates.gamepass)} | Login ${rp(n * state.rates.login)}`).join('\n');
@@ -2134,21 +2177,21 @@
         return;
       }
       if (a === 'adm-tab') { state.adminTab = btn.getAttribute('data-tab'); render(); return; }
-      if (a === 'set-store-status') { state.settings.storeStatus = btn.getAttribute('data-v'); persist(); render(); return; }
+      if (a === 'set-store-status') { state.settings.storeStatus = btn.getAttribute('data-v'); persist(); sbSaveConfigDebounced(); render(); return; }
       if (a === 'pm-add') return openPaymentFormModal(null);
       if (a === 'pm-edit') return openPaymentFormModal(btn.getAttribute('data-id'));
-      if (a === 'pm-toggle') { const p = state.paymentMethods.find(x => x.id === btn.getAttribute('data-id')); if (p) { p.active = !p.active; persist(); render(); } return; }
-      if (a === 'pm-del') { state.paymentMethods = state.paymentMethods.filter(x => x.id !== btn.getAttribute('data-id')); persist(); render(); toast('Metode dihapus', 'ok'); return; }
+      if (a === 'pm-toggle') { const p = state.paymentMethods.find(x => x.id === btn.getAttribute('data-id')); if (p) { p.active = !p.active; persist(); sbSaveConfigDebounced(); render(); } return; }
+      if (a === 'pm-del') { state.paymentMethods = state.paymentMethods.filter(x => x.id !== btn.getAttribute('data-id')); persist(); sbSaveConfigDebounced(); render(); toast('Metode dihapus', 'ok'); return; }
       if (a === 'pm-move') {
         const idx = Number(btn.getAttribute('data-idx')), d = Number(btn.getAttribute('data-d')), n = idx + d;
         if (n >= 0 && n < state.paymentMethods.length) {
           const tmp = state.paymentMethods[idx]; state.paymentMethods[idx] = state.paymentMethods[n]; state.paymentMethods[n] = tmp;
-          persist(); render();
+          persist(); sbSaveConfigDebounced(); render();
         }
         return;
       }
-      if (a === 'reset-hero') { state.settings.heroImage = ''; persist(); render(); return; }
-      if (a === 'reset-logo') { state.settings.logoImage = ''; persist(); render(); return; }
+      if (a === 'reset-hero') { state.settings.heroImage = ''; persist(); sbSaveConfigDebounced(); render(); return; }
+      if (a === 'reset-logo') { state.settings.logoImage = ''; persist(); sbSaveConfigDebounced(); render(); return; }
       if (a === 'ord-status') {
         const o = state.orders.find(x => x.id === btn.getAttribute('data-id'));
         if (o) {
@@ -2196,6 +2239,7 @@
         if (idx >= 0) { obj.active = state.paymentMethods[idx].active; state.paymentMethods[idx] = obj; }
         else state.paymentMethods.push(obj);
         logAudit('Simpan metode bayar: ' + obj.name);
+        sbSaveConfigDebounced();
         closeModal(); render(); toast('Metode pembayaran disimpan!', 'ok');
       }
     });
@@ -2246,19 +2290,19 @@
       else if (k === 'co-voucher') ui.co.voucherCode = el.value;
       else if (k === 'budget') { ui.budgetInput = el.value; render(); }
       else if (k === 'track-q') { ui.trackQuery = el.value; render(); }
-      else if (k.startsWith('set-')) { state.settings[k.slice(4)] = el.value; persist(); }
-      else if (k.startsWith('rate-')) { state.rates[k.slice(5)] = Math.max(10, Number(el.value) || 140); persist(); }
-      else if (k.startsWith('stock-')) { state.stock[k.slice(6)] = Math.max(0, Number(el.value) || 0); persist(); }
+      else if (k.startsWith('set-')) { state.settings[k.slice(4)] = el.value; persist(); sbSaveConfigDebounced(); }
+      else if (k.startsWith('rate-')) { state.rates[k.slice(5)] = Math.max(10, Number(el.value) || 140); persist(); sbSaveConfigDebounced(); }
+      else if (k.startsWith('stock-')) { state.stock[k.slice(6)] = Math.max(0, Number(el.value) || 0); persist(); sbSaveConfigDebounced(); }
     });
 
     document.addEventListener('change', e => {
       const el = e.target; const k = el.getAttribute('data-change'); if (!k) return;
       if (k === 'co-gpconfirm') ui.co.gpConfirm = el.checked;
       else if (k === 'co-lconsent') ui.co.loginConsent = el.checked;
-      else if (k === 'set-videoMode') { state.settings.videoMode = el.value; persist(); render(); }
+      else if (k === 'set-videoMode') { state.settings.videoMode = el.value; persist(); sbSaveConfigDebounced(); render(); }
       else if (k === 'upload-proof' && el.files[0]) compressImg(el.files[0], 720, 0.8, false, url => { ui.co.proof = url; render(); toast('Bukti transfer diunggah', 'ok'); });
-      else if (k === 'upload-hero' && el.files[0]) compressImg(el.files[0], 1100, 0.82, false, url => { state.settings.heroImage = url; logAudit('Upload Hero Banner baru'); render(); toast('Hero Banner diperbarui!', 'ok'); });
-      else if (k === 'upload-logo' && el.files[0]) compressImg(el.files[0], 220, 0.9, true, url => { state.settings.logoImage = url; logAudit('Upload Logo Toko baru'); render(); toast('Logo toko diperbarui!', 'ok'); });
+      else if (k === 'upload-hero' && el.files[0]) compressImg(el.files[0], 1100, 0.82, false, url => { state.settings.heroImage = url; logAudit('Upload Hero Banner baru'); sbSaveConfigDebounced(); render(); toast('Hero Banner diperbarui!', 'ok'); });
+      else if (k === 'upload-logo' && el.files[0]) compressImg(el.files[0], 220, 0.9, true, url => { state.settings.logoImage = url; logAudit('Upload Logo Toko baru'); sbSaveConfigDebounced(); render(); toast('Logo toko diperbarui!', 'ok'); });
       else if (k === 'upload-avatar' && el.files[0]) compressImg(el.files[0], 240, 0.85, false, url => { const u = currentUser(); if (u) { u.avatar = url; persist(); render(); toast('Foto profil diperbarui', 'ok'); } });
       else if (k === 'upload-ubanner' && el.files[0]) compressImg(el.files[0], 800, 0.8, false, url => { const u = currentUser(); if (u) { u.customBanner = url; persist(); render(); toast('Banner profil diperbarui', 'ok'); } });
     });
